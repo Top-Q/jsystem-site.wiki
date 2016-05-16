@@ -60,7 +60,7 @@ public class TestParametersExample extends SystemTestCase4 {
 ## JSystem JRunner GUI Representation
 The **“Defining Test Parameters”** code example, as it appears in the JSystem JRunner.
 
-IMAGE: clip_image002[4]
+[[images/clip_image00241.jpg]]
 
 The screen shot shows the default scenario setting in the left-hand scenarios panel of the JRunner, the **“default”** scenario contains one test, a **“pingTest”**.
 In order to access the test details **“double click”** on the test, the “Test Info” tab becomes active and appears in the forefront within the JRunner.
@@ -75,7 +75,7 @@ JSystem supports the following test parameter types:
 * Java Beans
 
 ### Primitives
-** JSystem Supported Primitives** – float, double, long, int,  Boolean, String.
+**JSystem Supported Primitives** – float, double, long, int,  Boolean, String.
 
 ### Predefined List of Values
 JSystem supports a **“Predefined List of Values”** for parameters in following two ways:
@@ -124,7 +124,7 @@ public class TestListParametersExample extends SystemTestCase4 {
 ~~~~
 The **“PingDestination”** parameters value is visualized as a drop down list. The list values that are returned by the method are **“getPingDestinationOptions()”**.
 
-IMAGE: clip_image004[4]
+[[images/clip_image0044.jpg]]
  
 The **“PackectSize”** parameter value is also visualized as a drop down list, the list contains the values of the **“PacketSize enum”** type.
 
