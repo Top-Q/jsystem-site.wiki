@@ -1,7 +1,10 @@
 # Multi-User Support
 One of the most important and unique features of the JSystem Automation Platform environment is the fact that it is an automation framework providing service solutions for a varied range of users.
+
 The first type of user is the java developer who builds the system objects and writes java tests. The second type of user is the experienced QA engineer, familiar with the system under test (SUT) but with limited or no knowledge in java programming. This user can take the building blocks that were written by the programmer and build complex scenarios.
+
 The test author has control over the user’s JRunner experience by authoring the scenarios. This is achieved by exposing tests parameters in the JRunner and controlling how they are grouped in tabs, how they are controlled and their order in the list. The test author has the ability to enable and or disable parameters by editing them.
+
 The following section discusses how the tests author implements enhancements and additional capabilities to the scenarios editor.
 
 ## Defining Test Parameters
@@ -169,23 +172,32 @@ public class TestAdvancedParametersExample extends SystemTestCase4 {
 }
 ~~~~~
 
-JSystem JRunner GUI Representation
-When editing File parameter values a button appears on the right of the value list called the “Parameter File Browser” button.
-clip_image006[4]
-By pressing the value “Parameter File Browser” in the “Test Info” tab a file browser is opened.
-clip_image008[4]
-When editing “CreateTime” parameter values the “Parameter File Browser” button appears on the right of the value list.
-clip_image010[4]
+## JSystem JRunner GUI Representation
+When editing File parameter values a button appears on the right of the value list called the **“Parameter File Browser”** button.
+
+IMAGE: clip_image006[4]
+
+By pressing the value **“Parameter File Browser”** in the **“Test Info”** tab a file browser is opened.
+
+IMAGE: clip_image008[4]
+
+When editing **“CreateTime”** parameter values the **“Parameter File Browser”** button appears on the right of the value list.
+IMAGE: clip_image010[4]
  
-In order to open the “Date Editor”, press the “Parameter File Browser” button.
+In order to open the **“Date Editor”**, press the **“Parameter File Browser”** button.
 clip_image011[4]
  
-Grouping Parameters in Tabs
-As the previous example shows, by default test parameters are shown in the “General” tab. When there are a large number of parameters, displaying all of the parameters in one tab becomes cumbersome.
-The “@ParameterProperties” annotation allows the test author to group parameters in multiple tabs.
-In order to group parameters together add the  ”@ParameterProperties” annotation to the parameter setter, add the key “section”  and define the section name as the value.
-Grouping Parameters in Tabs Code Example
-The code below shows a test in which test parameters are grouped into two tabs “Ping Configuration” and “Ping Destination”.
+## Grouping Parameters in Tabs
+As the previous example shows, by default test parameters are shown in the **“General”** tab. When there are a large number of parameters, displaying all of the parameters in one tab becomes cumbersome.
+
+The **“@ParameterProperties”** annotation allows the test author to group parameters in multiple tabs.
+
+In order to group parameters together add the  **”@ParameterProperties”** annotation to the parameter setter, add the key **“section”** and define the section name as the value.
+
+## Grouping Parameters in Tabs Code Example
+The code below shows a test in which test parameters are grouped into two tabs **“Ping Configuration”** and **“Ping Destination”**.
+
+~~~~~JAVA
 package com.aqua.services.multiuser;
 
 import org.junit.Test;
@@ -223,23 +235,38 @@ public class TestParametersWithSectionExample extends SystemTestCase4 {
 		this.packetSize = packetSize;
 	}
 }
-Note: You can also use the @ParameterProperties to define description to the parameter that will be shown in the JSystem runner
- JSystem JRunner GUI Representation
-clip_image013[4]
-As can be seen, the “General” tab was replaced with two new tabs:
-The “Ping Configuration” tab that contains the PacketSize parameter.
-The “Ping Destination” tab that contains the Ping Destination parameter.
-Ordering Tabs
+~~~~~
+
+**Note:** You can also use the @ParameterProperties to define description to the parameter that will be shown in the JSystem runner
+
+## JSystem JRunner GUI Representation
+
+IMAGE: clip_image013[4]
+
+As can be seen, the **“General”** tab was replaced with two new tabs:
+* The **“Ping Configuration”** tab that contains the PacketSize parameter.
+* The **“Ping Destination”** tab that contains the Ping Destination parameter.
+
+## Ordering Tabs
 In order to control the order of the tabs in the parameters panel add the method:
-Ordering Tabs Code Example
-The code shows an example implementation of the method “sectionOrder” which signals the JRunner the order of parameters tabs.
+
+### Ordering Tabs Code Example
+The code shows an example implementation of the method **“sectionOrder”** which signals the JRunner the order of parameters tabs.
+
+~~~~~JAVA
 public String[] sectionOrder() {
 	return new String[]{"Tab1","Tab2”};
 }
-Test and Parameters Annotations
-Jsystem provides an extended “TestProperties” annotation called the “ParameterProperties” annotation. This annotation replaces the old “javadoc” annotations used until the release of JSystem 5.1, such as “params.include”, “params.exclude” and section.
-Annotations Usage
-An annotation should be written just above the method it relates to, if there is also a “javadoc” for the method it should be between them. For example,
+~~~~~
+
+## Test and Parameters Annotations
+Jsystem provides an extended **“TestProperties”** annotation called the **“ParameterProperties”** annotation. This annotation replaces the old **“javadoc”** annotations used until the release of JSystem 5.1, such as **“params.include”**, **“params.exclude”** and section.
+
+### Annotations Usage
+
+An annotation should be written just above the method it relates to, if there is also a **“javadoc”** for the method it should be between them. For example,
+
+~~~~JAVA
 /**
 * Test the parameters feature
 *
@@ -248,13 +275,19 @@ An annotation should be written just above the method it relates to, if there is
    public void testOneParamAndGibrish(){
         report.report("report something");
    }
-Note: all annotation fields can be written in any order, comma separated.
+~~~~~
+
+**Note:** all annotation fields can be written in any order, comma separated.
  
-Code Example
+*Code Example*
+
+~~~~JAVA
 @TestProperties(name = "check that one parameter is visible", paramsInclude={"intValue"})
 public void testOneParamAndGibrish(){
      report.report("report something");
 }
+~~~~~
+
 @TestProperties Annotation
 TestProperties annotation is added before a test method and supports the following fields.
 name – a meaningful test name, displayed on the Scenario tree and in the html logs. String.
