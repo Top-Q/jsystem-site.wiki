@@ -399,17 +399,25 @@ Under the **“General”** tab, the two items in the **“Name”** column that
 clip_image015[4]
 
 *Note:* The parameter folder does not appear in the test parameters list.
-Compare Folder Test in JRunner
+
+## Compare Folder Test in JRunner
 
 clip_image017[4]
 
 **Note:** In the above screenshot, only the **“parameter”** folder appears in the list of test parameters.
-Instead of the “paramsInclude” key the test author can use the “paramsExclude” key that instructs the JRunner which parameters to exclude from parameters list.
-Note: If both annotations are used the “paramsInclude” is ignored.
-Test Description
-As illustrated in the previous examples the tests appear in the scenario with the “class name” and “method name”.
-In certain cases there is a requirement for the scenario to be more descriptive. This can be achieved by implementing the “@TestProperties” annotation.
-Code Example
+
+Instead of the **“paramsInclude”** key the test author can use the **“paramsExclude”** key that instructs the JRunner which parameters to exclude from parameters list.
+
+**Note:** If both annotations are used the “paramsInclude” is ignored.
+
+## Test Description
+As illustrated in the previous examples the tests appear in the scenario with the **“class name”** and **“method name”**.
+
+In certain cases there is a requirement for the scenario to be more descriptive. This can be achieved by implementing the **“@TestProperties”** annotation.
+
+*Code Example*
+
+~~~~~JAVA
 package com.aqua.services.multiuser;
 
 import jsystem.framework.ParameterProperties;
@@ -450,21 +458,33 @@ public class TestPropertiesAnnotationExample extends SystemTestCase4 {
 		this.packetSize = packetSize;
 	}
 }
-JRunner GUI Representation
-The scenario panel on the left shows the scenario tree, the test does not appear with its “class name” and “method name”, the description of the test appears as written by the test author.
+~~~~~
+
+## JRunner GUI Representation
+The scenario panel on the left shows the scenario tree, the test does not appear with its **“class name”** and **“method name”**, the description of the test appears as written by the test author.
+
 clip_image019[4]
-Note: If the user changes the ping destination IP and refreshes the JRunner, test description in the scenario will also refresh itself.
-Advanced Test Parameter Customization
+
+**Note:** If the user changes the ping destination IP and refreshes the JRunner, test description in the scenario will also refresh itself.
+
+## Advanced Test Parameter Customization
 The test author can manipulate the parameters panel dynamically. The dynamic controls include:
-Defining dependencies between parameters.
-Changing the parameter descriptions according to their value.
-Changing tab grouping dynamically.
-These dynamic controls are achieved by implementing the public void handleUIEvent(HashMap<String,Parameter> map,String methodName) method.
-The “handleUIEvent” method is called by the framework whenever the user makes a change to one of the parameters.
-This method receives the “HashMap<String,Parameter> map” of the test method parameters the key is the parameter name as it appears in the parameters panel and the value is a “Parameter” object that represents the parameter.
+* Defining dependencies between parameters.
+* Changing the parameter descriptions according to their value.
+* Changing tab grouping dynamically.
+
+These dynamic controls are achieved by implementing the *public void handleUIEvent(HashMap<String,Parameter> map,String methodName)* method.
+
+The **“handleUIEvent”** method is called by the framework whenever the user makes a change to one of the parameters.
+
+This method receives the **“HashMap<String,Parameter> map”** of the test method parameters the key is the parameter name as it appears in the parameters panel and the value is a **“Parameter”** object that represents the parameter.
+
 By operating on the parameter instance the programmer can enable and or disable parameters, change its description, tab grouping, type and value.
-Test Parameters Customization Code Example
-The code is an example of the Implementation of the “handleUIEvent” method.
+
+*Test Parameters Customization Code Example*
+The code is an example of the Implementation of the **“handleUIEvent”** method.
+
+~~~~JAVA
 package com.aqua.services.multiuser;
 
 import java.io.File;
@@ -560,22 +580,37 @@ public class DynamicUpdateDemonstration extends SystemTestCase4 {
 		this.recursive = recursive;
 	}
 }
-DynamicUpdateDemonstration Test Class
-The” DynamicUpdateDemonstration” class contains one test method: the “testComapreFiles” this test case gets two parameters, file and file2 as they appear in the previous code example in lines “08” and “09”. The description of each file parameter that points to a directory is the “Source folder”, if it points to a file or to a non existing file, the description will be “Source file”. If both file parameters point to directories, the recursive parameter is enabled, otherwise it is disabled.
-Understanding the “handleUIEvent” Method Implementation
-The following code examples helps explain the implementation of the “handleUIEvent” method, as it appears in the previous code example.
-The code demonstrates the map retrieval function of the “File” and “File 2” Parameter instance representing each test parameter.
+~~~~
+
+### DynamicUpdateDemonstration Test Class
+The **”DynamicUpdateDemonstration”** class contains one test method: the **“testComapreFiles”** this test case gets two parameters, file and file2 as they appear in the previous code example in lines “08” and “09”.
+The description of each file parameter that points to a directory is the **“Source folder”**, if it points to a file or to a non existing file, the description will be **“Source file”**. If both file parameters point to directories, the recursive parameter is enabled, otherwise it is disabled.
+
+## Understanding the “handleUIEvent” Method Implementation
+The following code examples helps explain the implementation of the **“handleUIEvent”** method, as it appears in the previous code example.
+
+The code demonstrates the map retrieval function of the **“File”** and **“File 2”** Parameter instance representing each test parameter.
+
+~~~~JAVA
 Parameter fileParameter = map.get("File");
 Parameter file2Parameter = map.get("File2");
 Parameter recursiveParameter = map.get("Recursive");
+~~~~
+
 If the value of files is “null” the code automatically replaces it with empty string.
+
+~~~~JAVA
 if (fileParameter.getValue() == null){
 	fileParameter.setValue("");
 }
 if (file2Parameter.getValue() == null){
 	file2Parameter.setValue("");
 }
-If the file parameter points to a directory set description such as “Source folder” if the directory is not present or it does not exist it is set it to “Source file”
+~~~~
+
+If the file parameter points to a directory set description such as **“Source folder”** if the directory is not present or it does not exist it is set it to **“Source file”**
+
+~~~~JAVA
  if (fileObject.isDirectory()){
        fileParameter.setDescription("Source folder");
 }else {
@@ -586,13 +621,19 @@ if (file2Object.isDirectory()){
 }else {
        file2Parameter.setDescription("Source file");
 }
+~~~~
+
 If both the file parameters point to a directory then the code sets the recursive parameter to be editable if not it is disabled.
+
+~~~~JAVA
 if (file2Object.exists() && file2Object.isDirectory() && fileObject.exists() && fileObject.isDirectory()){
        recursiveParameter.setEditable(true);
 }else {
        recursiveParameter.setEditable(false);
 }
-System Object Lifecycle
+~~~~
+
+## System Object Lifecycle
 In addition to instancing a system object the framework can also manages the system object lifecycle.
 Initialization and Termination
 When a system object is fetched for the first time, it is entered into the internal system map. The next time that the system object is requested there is no need to re-initiate the system object; it is simply fetched from the internal system map. System objects run in one of two life time modes: 1. Test life time 2. Permanent life time. When running in “test life time” mode, the system object is disposed at the end of each test. As a result, the “close()” method is called at the end of the test. The next time the system object is requested using the “getSystemObject” method; the system object is instantiated again. When running in “permanent life time” mode system object it is disposed of before the test JVM is disposed. The default system object life time mode is “permanent lifetime”.
