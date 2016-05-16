@@ -403,7 +403,7 @@ Under the **“General”** tab, the two items in the **“Name”** column that
 
 [[images/clip_image01542.jpg]]
 
-*Note:* The parameter folder does not appear in the test parameters list.
+**Note:** The parameter folder does not appear in the test parameters list.
 
 ## Compare Folder Test in JRunner
 
