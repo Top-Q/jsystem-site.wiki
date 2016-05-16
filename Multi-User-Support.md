@@ -175,17 +175,21 @@ public class TestAdvancedParametersExample extends SystemTestCase4 {
 ## JSystem JRunner GUI Representation
 When editing File parameter values a button appears on the right of the value list called the **“Parameter File Browser”** button.
 
-IMAGE: clip_image006[4]
+[[images/clip_image00641.jpg]]
 
 By pressing the value **“Parameter File Browser”** in the **“Test Info”** tab a file browser is opened.
 
-IMAGE: clip_image008[4]
+[[images/clip_image00841.jpg]]
 
 When editing **“CreateTime”** parameter values the **“Parameter File Browser”** button appears on the right of the value list.
-IMAGE: clip_image010[4]
+
+[[images/clip_image01042.jpg]]
+
  
 In order to open the **“Date Editor”**, press the **“Parameter File Browser”** button.
-clip_image011[4]
+
+[[images/clip_image0114.jpg]]
+
  
 ## Grouping Parameters in Tabs
 As the previous example shows, by default test parameters are shown in the **“General”** tab. When there are a large number of parameters, displaying all of the parameters in one tab becomes cumbersome.
@@ -241,7 +245,7 @@ public class TestParametersWithSectionExample extends SystemTestCase4 {
 
 ## JSystem JRunner GUI Representation
 
-IMAGE: clip_image013[4]
+[[images/clip_image0134.jpg]]
 
 As can be seen, the **“General”** tab was replaced with two new tabs:
 * The **“Ping Configuration”** tab that contains the PacketSize parameter.
@@ -396,13 +400,13 @@ public class TestParamsIncludeExample extends SystemTestCase4 {
 ## JRunner Filtering and Ordering Example
 Under the **“General”** tab, the two items in the **“Name”** column that appear are the, **“Ping Destination”** and **“Packet Size”** string items that were **“included”** in the previous code example.
 
-clip_image015[4]
+[[images/clip_image01542.jpg]]
 
 *Note:* The parameter folder does not appear in the test parameters list.
 
 ## Compare Folder Test in JRunner
 
-clip_image017[4]
+[[images/clip_image01742.jpg]]
 
 **Note:** In the above screenshot, only the **“parameter”** folder appears in the list of test parameters.
 
@@ -463,7 +467,7 @@ public class TestPropertiesAnnotationExample extends SystemTestCase4 {
 ## JRunner GUI Representation
 The scenario panel on the left shows the scenario tree, the test does not appear with its **“class name”** and **“method name”**, the description of the test appears as written by the test author.
 
-clip_image019[4]
+[[images/clip_image01942.jpg]]
 
 **Note:** If the user changes the ping destination IP and refreshes the JRunner, test description in the scenario will also refresh itself.
 
@@ -649,7 +653,7 @@ When running in **“permanent life time”** mode system object it is disposed 
 ### Pause and Stop
 The JRunner allows the user who executes the scenario to pause and stop scenario execution. Before execution of scenario is paused the **“pause”** method of all system objects in framework map is called. When execution is resumed, the **“resume”** method is invoked. 
 
-**Note:** When stopping a tests execution by using the clip_image020[4] **“stop”** button, the scenario execution is stopped without first disposing the system objects.
+**Note:** When stopping a tests execution by using the [[images/clip_image0204.gif]] **“stop”** button, the scenario execution is stopped without first disposing the system objects.
 
 ## TestListener Class
 The system object can implement the interface **“junit.framework.TestListener”** method. By doing so, the system object will be signaled upon test execution of events. An example of a system object that implements the **“TestListener”** interface is as follows: The **“addError”**, **“addFailure"**,**"endTest”** and **“startTest”** are **“TestListener”** methods. The **“startTest”** and **“endTest”** are invoked whenever a test starts and or ends the **“addError”** is called whenever a test fails due to execution error; the **“addFailure”** method is called whenever a test fails due to assertion problem.
@@ -773,5 +777,5 @@ public void testSummaryProperty() throws Exception {
 
 All summary properties are added to the main page of the HTML JReport.
 
-clip_image022[4]
+[[images/clip_image0224.jpg]]
 
