@@ -300,7 +300,8 @@ group - used for filtering tests in the JRunner and String array.
 * **paramsInclude** – defines which test parameters are visible in the JRunner GUI for the test method. (An empty string means “reveal no parameters“). String array.
 * **paramsExclude** - defines which test parameters are not visible in the JRunner GUI for the test method. (An empty string means “reveal all parameters“). String array. 
 
-**Note:** “paramsInclude” has priority and overrides “paramsExclude”. Note: The correct syntax for an empty parameters list is “paramsInclude={“”}” and not “paramsInclude={}”. The same is true for “paramsExclude”.
+**Note:** “paramsInclude” has priority and overrides “paramsExclude”. 
+**Note:** The correct syntax for an empty parameters list is “paramsInclude={“”}” and not “paramsInclude={}”. The same is true for “paramsExclude”.
  
 *@TestProperties Annotation Code Example*
 
