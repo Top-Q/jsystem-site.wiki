@@ -9,7 +9,7 @@ The following chapters describe the JSystem software specifications, operating p
 The main goal of these projects is to support automation of functional and system testing.
 **JSystem Automation Framework** supports the full testing lifecycle, providing a solution for various types of users. JSystem enables the user to start with a small set up performing simple tests, and then enlarge the solution, providing a flexible solution for growing client needs. The JSystem Automation Framework is based on Java using Eclipse as the development environment.
 
-IMAGE
+[[images/clip_image0031.jpg|alt=intro]]
 
 The flow diagram above illustrates the relationship between the various components within the JSystem Automation Framework.
 
@@ -24,12 +24,12 @@ When dealing with an automation project JSystem assumes that the automation is a
 ## Current Method of Testing
 The drawing illustrates how independently written custom drivers are required for each peripheral object and or item, this is both labor intensive and repetitive increasing the overall workload and complexity of the testing environment.
 
-IMAGE
+[[images/jsystem_drivers.jpg|alt=JSystem Drivers]]
 
 ## JSystem Automation Framework Solution
 The JSystem Automation Framework offers a total out of the box solution enabling complete system integration with all hardware and software peripherals. As the drawing clearly illustrates the JSystem Automation Framework centralizes the functionality and provides the user with a single location where all maintenance is performed.
 
-IMAGE
+[[images/jsystem_out_of_the_box_solution.jpg|alt=jsystem_out_of_the_box_solution]]
 
 ## JSystem Key Focus
 The central issue the JSystem Automation Framework solves is the maintenance aspect of the automation project providing the user tools to keep project maintenance to a minimum.
