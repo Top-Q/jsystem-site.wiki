@@ -124,7 +124,7 @@ public class TestListParametersExample extends SystemTestCase4 {
 ~~~~
 The **“PingDestination”** parameters value is visualized as a drop down list. The list values that are returned by the method are **“getPingDestinationOptions()”**.
 
-[[images/clip_image0044.jpg]]
+[[images/clip_image00441.jpg]]
  
 The **“PackectSize”** parameter value is also visualized as a drop down list, the list contains the values of the **“PacketSize enum”** type.
 
