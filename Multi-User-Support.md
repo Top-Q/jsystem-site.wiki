@@ -635,14 +635,28 @@ if (file2Object.exists() && file2Object.isDirectory() && fileObject.exists() && 
 
 ## System Object Lifecycle
 In addition to instancing a system object the framework can also manages the system object lifecycle.
-Initialization and Termination
-When a system object is fetched for the first time, it is entered into the internal system map. The next time that the system object is requested there is no need to re-initiate the system object; it is simply fetched from the internal system map. System objects run in one of two life time modes: 1. Test life time 2. Permanent life time. When running in “test life time” mode, the system object is disposed at the end of each test. As a result, the “close()” method is called at the end of the test. The next time the system object is requested using the “getSystemObject” method; the system object is instantiated again. When running in “permanent life time” mode system object it is disposed of before the test JVM is disposed. The default system object life time mode is “permanent lifetime”.
-Pause and Stop
-The JRunner allows the user who executes the scenario to pause and stop scenario execution. Before execution of scenario is paused the “pause” method of all system objects in framework map is called. When execution is resumed, the “resume” method is invoked. Note: When stopping a tests execution by using the clip_image020[4] “stop” button, the scenario execution is stopped without first disposing the system objects.
-TestListener Class
-The system object can implement the interface “junit.framework.TestListener” method. By doing so, the system object will be signaled upon test execution of events. An example of a system object that implements the “TestListener” interface is as follows: The “addError”, “addFaiilure,endTest” and “startTest” are “TestListener” methods. The “startTest” and “endTest” are invoked whenever a test starts and or ends the “addFError” is called whenever a test fails due to execution error; the “addFailure” method is called whenever a test fails due to assertion problem.
-TestListener Class Code Example
-Below is a code
+
+### Initialization and Termination
+When a system object is fetched for the first time, it is entered into the internal system map. The next time that the system object is requested there is no need to re-initiate the system object; it is simply fetched from the internal system map. System objects run in one of two life time modes: 
+
+1. Test life time 
+2. Permanent life time. 
+
+When running in **“test life time”** mode, the system object is disposed at the end of each test. As a result, the **“close()”** method is called at the end of the test. The next time the system object is requested using the **“getSystemObject”** method; the system object is instantiated again.
+
+When running in **“permanent life time”** mode system object it is disposed of before the test JVM is disposed. The default system object life time mode is **“permanent lifetime”**.
+
+### Pause and Stop
+The JRunner allows the user who executes the scenario to pause and stop scenario execution. Before execution of scenario is paused the **“pause”** method of all system objects in framework map is called. When execution is resumed, the **“resume”** method is invoked. 
+
+**Note:** When stopping a tests execution by using the clip_image020[4] **“stop”** button, the scenario execution is stopped without first disposing the system objects.
+
+## TestListener Class
+The system object can implement the interface **“junit.framework.TestListener”** method. By doing so, the system object will be signaled upon test execution of events. An example of a system object that implements the **“TestListener”** interface is as follows: The **“addError”**, **“addFailure"**,**"endTest”** and **“startTest”** are **“TestListener”** methods. The **“startTest”** and **“endTest”** are invoked whenever a test starts and or ends the **“addError”** is called whenever a test fails due to execution error; the **“addFailure”** method is called whenever a test fails due to assertion problem.
+
+*TestListener Class Code Example*
+
+~~~~JAVA
 package com.aqua.services.systemobject;
 import jsystem.framework.system.SystemObjectImpl;
 import jsystem.utils.FileUtils;
@@ -698,11 +712,16 @@ public class HelloWorldWithTestListener extends SystemObjectImpl implements Test
 		// TODO Auto-generated method stub
 	}
 }
-Additional Services
+~~~~
+
+## Additional Services
 The JSystem Automation Platform contains additional smaller services that are used for a wide range of testing purposes. They include run properties and summary properties.
-RunProperties
+
+### RunProperties
 Run properties are required in order to enable tests to communicate with each other during a JSystem run. These run properties exist in the context of the test run and are automatically cleared when the test run finishes. In a typical operating setup of the RunProperties service, one test can set a property and another test can read the property and verify its value simultaneously.
-Setting the Run Property Code Example
+*Setting the Run Property Code Example*
+
+~~~~JAVA
 * Run properties are properties which
 * purpose is to help tests to share information.
 * When running in run.mode 1 (1 jvm for all tests) , this is not a problem since
@@ -713,7 +732,11 @@ Setting the Run Property Code Example
 public void testRunProperties() throws Exception {
       RunProperties.getInstance().setRunProperty("myProp", "val1");
 }
-Reading Property Value Code Example
+~~~~
+
+*Reading Property Value Code Example*
+
+~~~~JAVA
 /**
 * When running this test after {@link #testRunProperties()},
 * the value of val will be 'val1'
@@ -722,24 +745,33 @@ public void testRunPropertiesSecondTest() throws Exception {
          String val = RunProperties.getInstance().getRunProperty("myProp");
          assertEquals(val,"val1");
 }
-Summary Properties
+~~~~
+
+### Summary Properties
 Summary properties are run properties that are not deleted between test runs. These summary properties are set by tests and not read by other tests, they are used by two other JSystem services:
-The HTML JReporter
-The JRunner publisher
+* The HTML JReporter
+* The JRunner publisher
 The summary properties service has four pre defined properties that are created by the framework:
-Date – Scenario execution start date and time.
-Station – Machine IP.
-User – User name taken from local machine.
-Version – Version of a tested product. The default setting is set to “unknown”.
-Summary Properties Code Example
+* **Date** – Scenario execution start date and time.
+* **Station** – Machine IP.
+* **User** – User name taken from local machine.
+* **Version** – Version of a tested product. The default setting is set to “unknown”.
+
+*Summary Properties Code Example*
+
 The values of all built-in summary properties can be overridden by the programmer. In order to set the summary properties write the following code:
+
+~~~~JAVA
 /**
 */
 public void testSummaryProperty() throws Exception {
         Summary.getInstance().setProperty("permanentProperty", "propValue");
 }
-Summary Properties in the HTML Reporter
+~~~~
+
+*Summary Properties in the HTML Reporter*
+
 All summary properties are added to the main page of the HTML JReport.
+
 clip_image022[4]
-Summary Properties in the Publishing Process
-When publishing test results via the publish dialog or through publish event the values of the system summary properties appears in the publish dialog.
+
