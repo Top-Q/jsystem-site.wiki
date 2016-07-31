@@ -1,0 +1,1 @@
+The JSystem Model comprises the, System Under Test (SUT), Automation Layers and Framework Services.
