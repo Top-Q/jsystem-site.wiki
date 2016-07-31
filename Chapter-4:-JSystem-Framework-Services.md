@@ -1911,7 +1911,7 @@ The user can define parameters for the test that will be displayed in the JRunne
 Jython test files should be put in a subdirectory of the current project path alongside the "*.class files of the Java tests.
 The user can create scenarios that mix Jython test cases and regular JUnit test cases. In order to use the new Jython capabilities, add the following line to the “jsystem.properties” file.
 
-1 script.engines=jsystem.framework.scripts.jython.JythonScriptEngine
+    1 script.engines=jsystem.framework.scripts.jython.JythonScriptEngine
 
 **Table 57: JSystem Properties File**
 
