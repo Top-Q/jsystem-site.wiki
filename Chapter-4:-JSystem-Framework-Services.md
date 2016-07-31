@@ -1724,14 +1724,17 @@ Parameter properties code example in JSystem version 5.1.
 **Table 51: New Parameters Property Code Example**
 
  
-1.10.9	System Object Lifecycle
+###1.10.9 System Object Lifecycle
 In addition to instancing a system object the framework can also manages the system object lifecycle.
 
-1.10.10	Initialization and Termination
+###1.10.10 Initialization and Termination
 When a system object is fetched for the first time, it is entered into the internal system map. The next time that the system object is requested there is no need to re-initiate the system object; it is simply fetched from the internal system map. 
 System objects run in one of two life time modes:
-1.	Test life time
-2.	Permanent life time.
+
+1.Test life time
+
+2.Permanent life time.
+
 When running in “test life time” mode, the system object is disposed at the end of each test. As a result, the “close()” method is called at the end of the test. The next time the system object is requested using the “getSystemObject” method; the system object is instantiated again. When running in “permanent life time” mode system object it is disposed of before the test JVM is disposed. 
 The default system object life time mode is “permanent lifetime”.
 
@@ -1739,164 +1742,170 @@ Reference: For more detailed information about JRunner run mode, read the Chapte
 Advanced Functionality Overview on page 227.
 
 
-1.10.11	Pause and Stop
+###1.10.11 Pause and Stop
 The JRunner allows the user who executes the scenario to pause and stop scenario execution.
 Before execution of scenario is paused the “pause” method of all system objects in framework map is called.
 When execution is resumed, the “resume” method is invoked.
 Note: When stopping a tests execution by using the   “stop” button, the scenario execution is stopped without first disposing the system objects.
 
-1.10.12	TestListener Class
+###1.10.12 TestListener Class
 The system object can implement the interface “junit.framework.TestListener” method. By doing so, the system object will be signaled upon test execution of events. 
 An example of a system object that implements the “TestListener” interface is as follows:
 The “addError”, “addFaiilure,endTest” and “startTest” are “TestListener” methods. The “startTest” and “endTest” are invoked whenever a test starts and or ends the “addFError” is called whenever a test fails due to execution error; the “addFailure” method is called whenever a test fails due to assertion problem.
-1.10.12.1	TestListener Class Code Example
+####1.10.12.1	TestListener Class Code Example
 Below is a code 
-01 package com.aqua.services.systemobject;
-03 import jsystem.framework.system.SystemObjectImpl;
-04 import jsystem.utils.FileUtils;
-05 import junit.framework.AssertionFailedError;
-06 import junit.framework.Test;
-07 import junit.framework.TestListener;
-09 public class HelloWorldWithTestListener extends SystemObjectImpl implements TestListener{
-11   private String message;
-12   private String fileName;
-13   public void init() throws Exception {
-14     super.init();
-15     report.report("Hello world init");
-16   }
-18   public void close(){
-19     report.report("Hello world close");
-20     super.close();
-21   }
-23   public void getHelloMessage() throws Exception {
-24     report.report("Hello Message",getMessage(),true);
-25   }
-27   public void readFromFile() throws Exception {
-28     String textFromFile = FileUtils.read(getFileName());
-29     setTestAgainstObject(textFromFile);
-30   } 
-32   public void writeToFile(String text) throws Exception {
-33   }
-35   public String getMessage() {
-36     return message;
-37   } 
-39   public void setMessage(String message) {
-40     this.message = message;
-41   }
-43   public String getFileName() {
-44     return fileName;
-45   } 
-47   public void setFileName(String fileName) {
-48     this.fileName = fileName;
-49   } 
-51   @Override
-52   public void addError(Test arg0, Throwable arg1) {
-53     // Will be called 
-55   } 
-57   @Override
-58   public void addFailure(Test arg0, AssertionFailedError arg1) {
-59     // TODO Auto-generated method stub    
-61   } 
-63   @Override
-64   public void endTest(Test arg0) {
-65     // TODO Auto-generated method stub     
-67   }
-69   @Override
-70   public void startTest(Test arg0) {
-71     // TODO Auto-generated method stub
-73   }
-74 }
-1.11	Additional Services
+    01 package com.aqua.services.systemobject;
+    03 import jsystem.framework.system.SystemObjectImpl;
+    04 import jsystem.utils.FileUtils;
+    05 import junit.framework.AssertionFailedError;
+    06 import junit.framework.Test;
+    07 import junit.framework.TestListener;
+    09 public class HelloWorldWithTestListener extends SystemObjectImpl implements TestListener{
+    11   private String message;
+    12   private String fileName;
+    13   public void init() throws Exception {
+    14     super.init();
+    15     report.report("Hello world init");
+    16   }
+    18   public void close(){
+    19     report.report("Hello world close");
+    20     super.close();
+    21   }
+    23   public void getHelloMessage() throws Exception {
+    24     report.report("Hello Message",getMessage(),true);
+    25   }
+    27   public void readFromFile() throws Exception {
+    28     String textFromFile = FileUtils.read(getFileName());
+    29     setTestAgainstObject(textFromFile);
+    30   } 
+    32   public void writeToFile(String text) throws Exception {
+    33   }
+    35   public String getMessage() {
+    36     return message;
+    37   } 
+    39   public void setMessage(String message) {
+    40     this.message = message;
+    41   }
+    43   public String getFileName() {
+    44     return fileName;
+    45   } 
+    47   public void setFileName(String fileName) {
+    48     this.fileName = fileName;
+    49   } 
+    51   @Override
+    52   public void addError(Test arg0, Throwable arg1) {
+    53     // Will be called 
+    55   } 
+    57   @Override
+    58   public void addFailure(Test arg0, AssertionFailedError arg1) {
+    59     // TODO Auto-generated method stub    
+    61   } 
+    63   @Override
+    64   public void endTest(Test arg0) {
+    65     // TODO Auto-generated method stub     
+    67   }
+    69   @Override
+    70   public void startTest(Test arg0) {
+    71     // TODO Auto-generated method stub
+    73   }
+    74 }
+
+##1.11	Additional Services
 The JSystem Automation Platform contains additional smaller services that are used for a wide range of testing purposes. They include run properties and summary properties.
 
-1.11.1	RunProperties
+###1.11.1 RunProperties
 Run properties are required in order to enable tests to communicate with each other during a JSystem run. These run properties exist in the context of the test run and are automatically cleared when the test run finishes. In a typical operating setup of the RunProperties service, one test can set a property and another test can read the property and verify its value simultaneously.
-4.11.1.1	Setting the Run Property Code Example
+####4.11.1.1 Setting the Run Property Code Example
 
-01   /**
-01    * Run properties are properties which
-02    * purpose is to help tests to share information.
-03    * When running in run.mode 1 (1 jvm for all tests) , this is not a problem since
-04    * tests can share data in JVM's memory, but when running in run.mode 2,4 
-05    * (jvm for each test and jvm for each internal scenario), tests can't
-06    * share data in JVM's memory, this is when the run properties can be used.
-07   */
-08   public void testRunProperties() throws Exception {
-09     RunProperties.getInstance().setRunProperty("myProp", "val1");
-10   }
+    01   /**
+    01    * Run properties are properties which
+    02    * purpose is to help tests to share information.
+    03    * When running in run.mode 1 (1 jvm for all tests) , this is not a problem since
+    04    * tests can share data in JVM's memory, but when running in run.mode 2,4 
+    05    * (jvm for each test and jvm for each internal scenario), tests can't
+    06    * share data in JVM's memory, this is when the run properties can be used.
+    07   */
+    08   public void testRunProperties() throws Exception {
+    09     RunProperties.getInstance().setRunProperty("myProp", "val1");
+    10   }
 
-Table 53: Additional Services Code Example
+**Table 53: Additional Services Code Example**
 
-4.11.1.2	Reading Property Value Code Example
+####4.11.1.2 Reading Property Value Code Example
 
-1   /**
-2    * When running this test after {@link #testRunProperties()},
-3    * the value of val will be 'val1'
-4    */
-5   public void testRunPropertiesSecondTest() throws Exception {
-6     String val = RunProperties.getInstance().getRunProperty("myProp");
-7     assertEquals(val,"val1");
-8   }
+    1   /**
+    2    * When running this test after {@link #testRunProperties()},
+    3    * the value of val will be 'val1'
+    4    */
+    5   public void testRunPropertiesSecondTest() throws Exception {
+    6     String val = RunProperties.getInstance().getRunProperty("myProp");
+    7     assertEquals(val,"val1");
+    8   }
 
-Table 54: Reading Properties Code Example
+**Table 54: Reading Properties Code Example**
 
-4.11.2	Summary Properties
+###4.11.2 Summary Properties
 Summary properties are run properties that are not deleted between test runs. These summary properties are set by tests and not read by other tests, they are used by two other JSystem services:
-•	The HTML JReporter
-•	The JRunner publisher
+
+•The HTML JReporter
+
+•The JRunner publisher
+
 The summary properties service has four pre defined properties that are created by the framework:
-1.	Date – Scenario execution start date and time. 
-2.	Station – Machine IP.
-3.	User – User name taken from local machine.
-4.	Version – Version of a tested product. The default setting is set to “unknown”.
-4.11.2.1	Summary Properties Code Example
+
+1.Date – Scenario execution start date and time. 
+
+2.Station – Machine IP.
+
+3.User – User name taken from local machine.
+
+4.Version – Version of a tested product. The default setting is set to “unknown”.
+####4.11.2.1	Summary Properties Code Example
 The values of all built-in summary properties can be overridden by the programmer. In order to set the summary properties write the following code:
 
-1   /**    */
-3   public void testSummaryProperty() throws Exception {
-4     Summary.getInstance().setProperty("permanentProperty", "propValue");  
-5        }en 
+    1   /**    */
+    3   public void testSummaryProperty() throws Exception {
+    4     Summary.getInstance().setProperty("permanentProperty", "propValue");  
+    5        }en 
 
-Table 55: Summary Property Code Example
+**Table 55: Summary Property Code Example**
 
  
-4.11.3	Summary Properties in the HTML Reporter
+###4.11.3 Summary Properties in the HTML Reporter
 All summary properties are added to the main page of the HTML JReport.
 
  
-Figure 85: Summary Properties in the HTML Reporter 
-4.11.3.1	Summary Properties in the Publishing Process
+**Figure 85: Summary Properties in the HTML Reporter **
+####4.11.3.1	Summary Properties in the Publishing Process
 When publishing test results via the publish dialog or through publish event the values of the system summary properties appears in the publish dialog.
 
 For a more in depth understanding of a “Publish Event” see Working with the JReporter Application on page 241.
 
-
- 
-4.12	Additional Language Support
+##4.12	Additional Language Support
 The JSystem framework includes infrastructure for developing plug-ins for scripting languages (see …). Using this infrastructure we have created a plug-in for running Jython tests.
 
-4.12.1	Jython Test Support
+###4.12.1	Jython Test Support
 Jython (www.jython.org) is a Java implementation of the Python scripting language (www.python.org). Its concise syntax and dynamic nature makes it a perfect fit for writing test cases and the latest version of JSystem allows the test author to use it to write JSystem system tests.
 A test in Jython is written as a class in a *.py file using Jython's “unittest”, a library for running unit tests in Jython and Python, similar to JUnit for Java.
 The following example test is written in Jython using an imaginary system object that can check for the existence of a file in a directory:
 
-01 import unittest
-02 from jyutils import *
-03 class FileTests(SystemTestCase):
-04     __parameters__ = dict(
-05         directory = Parameter(),
-06         file = Parameter()
-07     )
-08         def setUp(self):
-09         self.sysobj = system.getSystemObject("fileChecker")
-10         def test1(self):
-11         report.report("Directory : %s" % self.directory)
-12         report.report("File : %s" % self.file)
-13          self.assertTrue(self.sysobj.isFileInDir(self.file, self.directory))
+    01 import unittest
+    02 from jyutils import *
+    03 class FileTests(SystemTestCase):
+    04     __parameters__ = dict(
+    05         directory = Parameter(),
+    06         file = Parameter()
+    07     )
+    08         def setUp(self):
+    09         self.sysobj = system.getSystemObject("fileChecker")
+    10         def test1(self):
+    11         report.report("Directory : %s" % self.directory)
+    12         report.report("File : %s" % self.file)
+    13          self.assertTrue(self.sysobj.isFileInDir(self.file, self.directory))
 
-Table 56: Jython Code Example
+**Table 56: Jython Code Example**
  
-4.12.1.1	Writing Jython Tests
+####4.12.1.1 Writing Jython Tests
 Each Jython test file should start with the jyutils import * form line, in order to allow the tests access to various JSystem features. Each file should contain one or more class, each extending the “SystemTestCase”. Similar to JUnit (version 3) the tests are described in methods whose names start with the word test, with “setUp” called before each test method is run and a “teardown” method is called after each test.
 The user can define parameters for the test that will be displayed in the JRunner user interface by creating a __parameters__ static data member, which is a “dict” of parameter names mapped to the “Parameter” objects. The parameter values are accessible as data members in the test methods themselves (see references to “self.file” and “self.directory” above).
 Jython test files should be put in a subdirectory of the current project path alongside the "*.class files of the Java tests.
@@ -1904,5 +1913,5 @@ The user can create scenarios that mix Jython test cases and regular JUnit test 
 
 1 script.engines=jsystem.framework.scripts.jython.JythonScriptEngine
 
-Table 57: JSystem Properties File
+**Table 57: JSystem Properties File**
 
