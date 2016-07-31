@@ -40,65 +40,78 @@ The Following guidelines provide the necessary steps required to write and imple
 Note: The purpose of the system object is to hide the complexity of SUT interaction, enabling test authors the ability to avoid dealing with these complexities.  In order to stream line testing operations only expose simple and well documented methods to the user.
 ####4.2.1.1 System Object Example
 
-    01 package com.aqua.services.demo;
-    02 import jsystem.framework.system.SystemObjectImpl;
-    03 import com.aqua.sysobj.conn.CliCommand;
-    04 import com.aqua.sysobj.conn.CliConnectionImpl;
-    05 import com.aqua.sysobj.conn.WindowsDefaultCliConnection;
-    06 public class SimpleWindowsStation extends SystemObjectImpl {
-    07   private String host;
-    08   private String userName;
-    09   private String password;
-    10   private CliConnectionImpl cliConnection;
-    11   public void init() throws Exception {
-    12     super.init();
-    13     cliConnection = new WindowsDefaultCliConnection(getHost(),getUserName(),getPassword());
-    14     cliConnection.init();
-    15     report.step("In init method");
-    16   }
-    17   public void close(){
-    18     report.step("In close method");
-    19     cliConnection.close();
-    20     super.close();
-    21   }
-    22   public void mkdir(String folderName) throws Exception {
-    23     CliCommand cmd = new CliCommand("mkdir " + folderName);
-    24     cmd.addErrors("unknown command");
-    25     cliConnection.handleCliCommand("created dir " + folderName, cmd);
-    26   setTestAgainstObject(cliConnection.getTestAgainstObject());
-    27   }
-    28   public void dir(String folderName) throws Exception {
-    29     CliCommand cmd = new CliCommand("dir " + folderName);
-    30     cmd.addErrors("unknown command");
-    31     cliConnection.handleCliCommand("dir " + folderName, cmd);
-    32     setTestAgainstObject(cmd.getResult());
-    33   }
-    34   public void ping(String host) throws Exception {
-    35     CliCommand cmd = new CliCommand("ping " + host);
-    36     cmd.addErrors("unknown command");
-    37     cliConnection.handleCliCommand("ping " + host, cmd);
-    38   setTestAgainstObject(cliConnection.getTestAgainstObject());
-    39   }
-    40   public String getHost() {
-    41     return host;
-    42   }
-    43   public void setHost(String host) {
-    44     this.host = host;
-    45   }
-    46   public String getUserName() {
-    47     return userName;
-    48   }
-    49   public void setUserName(String userName) {
-    50     this.userName = userName;
-    51   }
-    52   public String getPassword() {
-    53     return password;
-    54   }
-    55   public void setPassword(String password) {
-    56     this.password = password;
-    57   }
-    58 }
-
+~~~~Java
+package com.aqua.services.demo;
+import jsystem.framework.system.SystemObjectImpl;
+import com.aqua.sysobj.conn.CliCommand;
+import com.aqua.sysobj.conn.CliConnectionImpl;
+import com.aqua.sysobj.conn.WindowsDefaultCliConnection;
+    
+public class SimpleWindowsStation extends SystemObjectImpl {
+    private String host;
+    private String userName;
+    private String password;
+    private CliConnectionImpl cliConnection;
+    
+    public void init() throws Exception {
+        super.init();
+        cliConnection = new WindowsDefaultCliConnection(getHost(),getUserName(),getPassword());
+        cliConnection.init();
+        report.step("In init method");
+    }
+    
+    public void close(){
+        report.step("In close method");
+        cliConnection.close();
+        super.close();
+    }
+    
+    public void mkdir(String folderName) throws Exception {
+        CliCommand cmd = new CliCommand("mkdir " + folderName);
+        cmd.addErrors("unknown command");
+        cliConnection.handleCliCommand("created dir " + folderName, cmd);
+        setTestAgainstObject(cliConnection.getTestAgainstObject());
+    }
+    
+    public void dir(String folderName) throws Exception {
+        CliCommand cmd = new CliCommand("dir " + folderName);
+        cmd.addErrors("unknown command");
+        cliConnection.handleCliCommand("dir " + folderName, cmd);
+        setTestAgainstObject(cmd.getResult());
+    }
+    
+    public void ping(String host) throws Exception {
+        CliCommand cmd = new CliCommand("ping " + host);
+        cmd.addErrors("unknown command");
+        cliConnection.handleCliCommand("ping " + host, cmd);
+        setTestAgainstObject(cliConnection.getTestAgainstObject());
+    }
+    
+    public String getHost() {
+        return host;
+    }
+    
+    public void setHost(String host) {
+        this.host = host;
+    }
+    
+    public String getUserName() {
+        return userName;
+    }
+    
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+    
+    public String getPassword() {
+        return password;
+    }
+    
+    public void setPassword(String password) {
+        this.password = password;
+    }
+}
+~~~~
 **Figure 55: System Object Code Example**
 
 ##4.3	JSystem Tests
@@ -110,7 +123,7 @@ New tests should be written in JUnit4.
 JUnit 4 was originally released two years ago, it brought about a new cleaner style of writing test cases. Tests written in the JUnit 4 style no longer depend on a specific method naming convention (starting each method name with the word test, calling the set up and tear down methods setUp and tearDown). Instead, the user can use annotations to mark methods as tests as well as additional methods to be run before or after test methods.
 This latest version of JSystem adds s JUnit 4 support. JSystem still supports the Junit 3 test style.
 
-
+~~~~ Java
     01 public class MyTestCase extends SystemTestCase {
     02     public MyTestCase() {
     03         super();
@@ -126,12 +139,13 @@ This latest version of JSystem adds s JUnit 4 support. JSystem still supports th
     13         report.step("Testing something");
     14     }
     15 }
-
+~~~~
 **Table 3: JSystem test based on JUnit 3  Code Example**
  
 ####4.3.1.1 JUnit4 Example
 The user can use the cleaner JUnit 4 style in the following manner.
 
+~~~~ Java
     01 public class MyTestCase extends SystemTestCase4 {
     02     public MyTestCase() {
     03         super();
@@ -150,6 +164,7 @@ The user can use the cleaner JUnit 4 style in the following manner.
     16         report.step("Testing something");
     17     }
     18 }
+~~~~
 
 **Table 4: JUnit MyTestCase Code Example**
 
@@ -202,6 +217,7 @@ The SUT independent service works in the following manner: when the test author 
 ####4.4.2.1	SUT Code Example
 The following code represents a SystemObject code example.
 
+~~~~ Java
     01 package com.aqua. services.systemobject;
     02 
     03 import jsystem.framework.system.SystemObjectImpl;
@@ -240,12 +256,14 @@ The following code represents a SystemObject code example.
     36         this.fileName = fileName;
     37     }
     38 }
+~~~~
 
 **Table 5: System Object Code Example**
  
 ####4.4.2.2	SUT Test Code Example
 This code example shows a test that uses the “MyDevice” system object.
 
+~~~~ Java
     01 package com.aqua.tascourse;
     02 import junit.framework.SystemTestCase;  
     03 public class ExampleTest extends SystemTestCase {        
@@ -265,12 +283,14 @@ This code example shows a test that uses the “MyDevice” system object.
     17          // ...
     18      }
     19  }
+~~~~
 
 **Table 6: SUT Code Example**
 
 ####4.4.2.3 SUT File Example
 The following code example illustrates a simple SUT file.
 
+~~~~ XML
     1 <sut>
     2    <helloWorld>
     3       <class>com.aqua.tascourse.MyDevice</class>
@@ -278,6 +298,7 @@ The following code example illustrates a simple SUT file.
     5       <fileName>C:/TAS/workspace/java/examples/capture.txt</fileName>
     6     </helloWorld>
     7  </sut>
+~~~~~
 
 **Table 7: SUT Independence Service Example**
 
@@ -318,7 +339,7 @@ The following example of code illustrates the MyDevice system object with a CLI 
 Reference: For further information about CLI connections refer to the Step 1: Enable the CLI Agent in Chapter 11, on page 355.
 
 
-
+~~~~~ Java
     01 package com.aqua.services.systemobject;
     02 import jsystem.framework.system.SystemObjectImpl;
     03 import com.aqua.sysobj.conn.CliCommand;
@@ -347,6 +368,7 @@ Reference: For further information about CLI connections refer to the Step 1: En
     26     this.message = message;
     27   }
     28 }
+~~~~
 
 **Table 8: Nested System Object Code Example**
 
@@ -355,6 +377,7 @@ Reference: For further information about CLI connections refer to the Step 1: En
 The example shows the SUT file of the “MyDeviceWithNestedSO” system object. Pay attention to the “connection” entity which initiates the nested CLI system object.
 Note: The name of the class member must be identical to the name of the entry in the SUT file. (As appears in the example, “connection”)
 
+~~~~ XML
     01 <helloWorld>
     02   <class>com.aqua.services.systemobject.MyDeviceWithNestedSO</class>
     03     <connection>
@@ -367,7 +390,7 @@ Note: The name of the class member must be identical to the name of the entry in
     10     <message>Hello TAS Course</message>    
     11   </helloWorld>
     12 </sut></sut>
-
+~~~~
 
 **Table 9: Nested SO SUT File Example**
  
