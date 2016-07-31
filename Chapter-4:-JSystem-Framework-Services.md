@@ -13,11 +13,11 @@ The following section explains in detail the Framework Services using Java code 
 
 **Reports** – The Reports Framework Service interacts directly with the system object layer and the test/fixtures layer, providing transparent information access to all other automation layers. When a scenario is run by JSystem the test case layer operates the system objects on the SUT or DUT the report framework service then extracts the results. These results are delivered to the reports framework service and are collated in the central management report mechanism called the JReporter application.
 
-**Analysis **– The Analysis Framework Service extracts statistics from the Report Framework Service connecting directly to results produced by the Test/Fixture layer. The Test/Fixture layer sends a request to the System Object layer for an analysis of a specific function; the results are then collated via the Report Framework Service and sent to the user.
+**Analysis** – The Analysis Framework Service extracts statistics from the Report Framework Service connecting directly to results produced by the Test/Fixture layer. The Test/Fixture layer sends a request to the System Object layer for an analysis of a specific function; the results are then collated via the Report Framework Service and sent to the user.
 
 **Monitor** – The Monitor Framework Service runs a service that is performed in parallel to the test being performed. The Monitor Framework Services are written by the onsite Java programmer, according to the specification requirements of the product being tested.
 
-**Fixture **– The Fixture Framework Service connects directly to the Test/Fixture and the Scenario layers, similar the tests the fixtures are written by the onsite Java programmer. The objective of the fixture is to bring the DUT to a state that enables the JSystem to perform tests. A fixture can be assigned to either a scenario or a Test/Fixture layer.
+**Fixture** – The Fixture Framework Service connects directly to the Test/Fixture and the Scenario layers, similar the tests the fixtures are written by the onsite Java programmer. The objective of the fixture is to bring the DUT to a state that enables the JSystem to perform tests. A fixture can be assigned to either a scenario or a Test/Fixture layer.
 
 **System Object Lifecycle** – The system object lifecycle service controls the initiation, system object state during execution and termination of the system object, and helps the user to implement a system object that works well with the pause and graceful stop features de-allocating resources when the execution ends. 
 
@@ -30,14 +30,21 @@ JSystem system objects (also called drivers) are java objects which encapsulates
 ###4.2.1    How to Write a System Object
 The Following guidelines provide the necessary steps required to write and implement system objects.
 1. The System object class should extend  the class “jsystem.framework.system.SystemObjectImpl”
-2.The “system object” must have a default constructor.
-3.The system object class members should be exposed with setters and getters.
-4.The system object initialization should be implemented in the “public void init() throws Exception” method. If there is no need for specific system object initialization, do not implement the method. If it is required then call the “super.init()” method.
-5.The system Object resource release and finalization should be implemented in the “public void close()”method. If there is no need to finalize a specific system object, do not implement the method. If it is required call the “super.close()” method.
-6.All system object operations should be exposed as plain public java methods.
-7.As with java objects, system objects can be initialized directly by developer code, in order to enjoy the SUT independence and lifecycle management services let the system instantiate the system object by calling the system.getSystemObject(“name”) method.
 
-Note: The purpose of the system object is to hide the complexity of SUT interaction, enabling test authors the ability to avoid dealing with these complexities.  In order to stream line testing operations only expose simple and well documented methods to the user.
+1. The “system object” must have a default constructor.
+
+1. The system object class members should be exposed with setters and getters.
+
+1. The system object initialization should be implemented in the “public void init() throws Exception” method. If there is no need for specific system object initialization, do not implement the method. If it is required then call the “super.init()” method.
+
+1. The system Object resource release and finalization should be implemented in the “public void close()”method. If there is no need to finalize a specific system object, do not implement the method. If it is required call the “super.close()” method.
+
+1. All system object operations should be exposed as plain public java methods.
+
+1. As with java objects, system objects can be initialized directly by developer code, in order to enjoy the SUT independence and lifecycle management services let the system instantiate the system object by calling the system.getSystemObject(“name”) method.
+
+**Note:** The purpose of the system object is to hide the complexity of SUT interaction, enabling test authors the ability to avoid dealing with these complexities.  In order to stream line testing operations only expose simple and well documented methods to the user.
+
 ####4.2.1.1 System Object Example
 
 ~~~~Java
@@ -963,32 +970,35 @@ The monitor thread is a parallel thread to the test itself that enables the user
 In order to implement a monitor the programmer has to extend the monitor class and implement monitor logic in the “run()” method. 
 ####1.8.1.1 Monitor Class Code Example
 The example illustrates a monitor class; the run method of the monitor class sends a request to the framework for the station system object. The system object then activates a ping operation from the machine represented by the station system object to the address provided by the ping monitor, after performing ping the monitor analyzes ping results.
- package com.aqua.services.demo;
+
+~~~~ Java
+package com.aqua.services.demo;
+import jsystem.framework.monitor.Monitor;
  
- import jsystem.framework.monitor.Monitor;
+public class PingMonitor extends Monitor {
+    String pingTo;
+    public PingMonitor(String pingTo) {
+        super("ping monitor");
+        this.pingTo = pingTo;
+    }
  
- public class PingMonitor extends Monitor {
-   String pingTo;
-   public PingMonitor(String pingTo) {
-     super("ping monitor");
-     this.pingTo = pingTo;
-   }
- 
-   public void run() {
-     WindowsStation station;
-     while (true) {
-       try {
-         station = (WindowsStation)
-         system.getSystemObject("station");
-         station.ping(pingTo);
-         station.analyze(new FindText(“0% loss”))
-         Thread.sleep(1000);
-       } catch (Exception e) {
-         return;
-       }
+    public void run() {
+        WindowsStation station;
+        while (true) {
+            try {
+                station = (WindowsStation)
+                system.getSystemObject("station");
+                station.ping(pingTo);
+                station.analyze(new FindText(“0% loss”))
+                Thread.sleep(1000);
+            } catch (Exception e) {
+               return;
+            }
+        }
      }
-   }
  }
+
+~~~~
 
 **Table 27: Monitor Class Code Example**
  
@@ -1001,32 +1011,38 @@ Warning: The result is a waste of time and in many cases wears out the device be
 ###1.9.1 Fixtures Module
 In addition to supporting separation of configuration code from testing code, JSystem's fixtures module eliminates inefficient and time consuming testing practices and needless device wear and tear by performing the following functions:
 
-•A fixture is a special type of test class that brings the SUT to the desired state 
+* A fixture is a special type of test class that brings the SUT to the desired state 
 
-•Each fixture performs an SUT update and or configuration operation, and should know how to rollback and or cleans up after an operation has been performed.
+* Each fixture performs an SUT update and or configuration operation, and should know how to rollback and or cleans up after an operation has been performed.
 
-•Fixtures behave in a symbiotic relationship to one and other and can therefore be ordered in to a hierarchical structure.
+* Fixtures behave in a symbiotic relationship to one and other and can therefore be ordered in to a hierarchical structure.
 
-•Each test associate itself with a fixture. While performing a runtime, the framework automatically navigates to the fixture which is required by the test.
+* Each test associate itself with a fixture. While performing a runtime, the framework automatically navigates to the fixture which is required by the test.
 
  
 ###1.9.2 Writing a Fixture
 JSystem fixtures are used to extend the “jsystem.framework.fixture.Fixture” class and are required in order to implement a setup method an optional “tearDown” method and a “failTearDown” method.
 ####1.9.2.1 Fixture Class Code Example
-  package com.aqua.services.fixtures;
-  import jsystem.framework.fixture.Fixture;
-  public class ExampleFixture extends Fixture {
-  public ExampleFixture() {
+  
+~~~~ Java
+package com.aqua.services.fixtures;
+import jsystem.framework.fixture.Fixture;
+public class ExampleFixture extends Fixture {
+    public ExampleFixture() {
     }
+    
     public void setUp() throws Exception {
-      report.step(" in example fixture setup");
+        report.step(" in example fixture setup");
     }
+    
     public void tearDown() throws Exception {
-      report.step(" in example fixture tearDown");
+        report.step(" in example fixture tearDown");
     }
+
     public void failTearDown() throws Exception {
     }
-  }
+}
+~~~~
 
 **Table 28: Writing a Fixture Code Example**
 The setup method is activated when navigating to the fixture; the “tearDown” method is activated when navigating from the fixture to another fixture. The “failTearDown” method is activated when navigating to another fixture after test failure.
@@ -1035,42 +1051,54 @@ Reference: For more information regarding fixture navigation see Fixture Navigat
  
 ###1.9.3 Creating Fixtures Hierarchy
 In order to create a fixture hierarchy the programmer must set the fixture’s parent by calling the “setParentFixture” method in the fixture constructor. 
- package com.aqua.services.fixtures;
-  import jsystem.framework.fixture.Fixture;
-  public class ExampleFixture extends Fixture {
-  public ExampleFixture() {
-      setParentFixture(ParentExampleFixture.class);
+
+~~~~ Java
+package com.aqua.services.fixtures;
+import jsystem.framework.fixture.Fixture;
+public class ExampleFixture extends Fixture {
+    public ExampleFixture() {
+        setParentFixture(ParentExampleFixture.class);
     }
+    
     public void setUp() throws Exception {
-      report.step(" in example fixture setup");
+        report.step(" in example fixture setup");
     }
+    
     public void tearDown() throws Exception {
-      report.step(" in example fixture tearDown");
+        report.step(" in example fixture tearDown");
     }
+    
     public void failTearDown() throws Exception {
     }
   }
+~~~~
 
 **Table 29: Creating Fixture Hierarchy Code Example**
 
-Note: When the programmer creates a loop in the fixtures hierarchy (F1->F2->F3->F1), the system identifies the loop and as a result the test execution fails.
+**Note:** When the programmer creates a loop in the fixtures hierarchy (F1->F2->F3->F1), the system identifies the loop and as a result the test execution fails.
 
  
 ###1.9.4 Associating a Test with a Fixture
 In order to signal the system to navigate to a certain fixture before running the test in test class constructor, use the “setFixture” method.
-  package com.aqua.services.fixtures;
-  import junit.framework.SystemTestCase;
-  public class FixturesDemonstrationTest extends SystemTestCase {
-    public FixturesDemonstrationTest(){
-      setFixture(ExampleFixture.class);
-    }
-    public void testFixturesExample(){
-      report.step("------------------ in test");  
-    }
-    public void testAnotherFixturesExample(){
-      report.step("------------------ in test");  
-    }
-  }
+
+~~~~ Java
+package com.aqua.services.fixtures;
+import junit.framework.SystemTestCase;
+
+public class FixturesDemonstrationTest extends SystemTestCase {
+   public FixturesDemonstrationTest(){
+       setFixture(ExampleFixture.class);
+   }
+   
+   public void testFixturesExample(){
+       report.step("------------------ in test");  
+   }
+   
+   public void testAnotherFixturesExample(){
+       report.step("------------------ in test");  
+   }
+}
+~~~~
 
 **Table 30: Associating a Test with a Fixture Code Example**
 
@@ -1099,39 +1127,49 @@ In the event of a “test failure” where the programmer needs to perform a “
 ####1.9.6.1 Fail Tear Down Code Example
 If the user defines a tear-down fixture for a test and the test fails, the fixtures navigator navigates to the tear down fixture. 
 When navigating to a tear down fixture, the fixture navigator looks for a “failTearDown” method in the fixture.
-  package com.aqua.services.fixtures;
- import jsystem.framework.fixture.Fixture;
- public class ExampleFixture extends Fixture {
-   public ExampleFixture() {
-     setParentFixture(ParentExampleFixture.class);
+
+~~~~ Java
+package com.aqua.services.fixtures;
+import jsystem.framework.fixture.Fixture;
+public class ExampleFixture extends Fixture {
+    public ExampleFixture() {
+        setParentFixture(ParentExampleFixture.class);
     }
+    
     public void setUp() throws Exception {
-      report.step(" in example fixture setup");
+        report.step(" in example fixture setup");
     }
+    
     public void tearDown() throws Exception {
-      report.step(" in example fixture tearDown");
-   }
+        report.step(" in example fixture tearDown");
+    }
+    
     public void failTearDown() throws Exception {
-   }
-  }
+    }
+}
+~~~~
 
 **Table 32: Tear Down Fixture Code Example**
 
 Note: In order to support a “failTearDown” method it needs to be added to the fixture.
 ####1.9.6.2 Test Constructor Code Example
 In the test the constructor defines the fail down fixture.
- package com.aqua.services.fixtures;
- import jsystem.framework.fixture.RootFixture;
- import junit.framework.SystemTestCase;
- public class FixturesDemonstrationTest extends SystemTestCase {
-   public FixturesDemonstrationTest(){
-    setFixture(ExampleFixture.class);
-    setTearDownFixture(RootFixture.class);
-   }
+
+~~~~ Java
+package com.aqua.services.fixtures;
+import jsystem.framework.fixture.RootFixture;
+import junit.framework.SystemTestCase;
+public class FixturesDemonstrationTest extends SystemTestCase {
+    public FixturesDemonstrationTest(){
+        setFixture(ExampleFixture.class);
+        setTearDownFixture(RootFixture.class);
+    }
+    
     public void testFixturesExample(){
-     report.step("------------------ in test");  
-   }
+        report.step("------------------ in test");  
+    }
  }
+~~~~
 
 **Table 33: Test Constructor Code Example**
 
@@ -1148,9 +1186,9 @@ Enhancing the fixtures navigation example in order to see how it works with a fa
 **Table 34: Fixture Navigation Examples**
 In the example the teardown fixture of T2 has been defined as F1. During the scenario execution in the event that T2 fails the fixture navigator will then navigate from F3 to F1 in the following way:
 
-1.  The fixture will activate the “failTeardown” of F3, and then it will activate the “failTearDown” of F2.
+1. The fixture will activate the “failTeardown” of F3, and then it will activate the “failTearDown” of F2.
 
-2.  Before execution the T3 fixture will navigate to the F4 fixture by activating the setup method of the F4 fixture.
+1. Before execution the T3 fixture will navigate to the F4 fixture by activating the setup method of the F4 fixture.
 
  
 ###1.9.7Working with Fixtures in the JRunner
@@ -1158,11 +1196,14 @@ The Fixtures tab in the JRunner shows the fixtures that are defined in the syste
  
 **Figure 71: JRunner Fixture View **
 During the execution of a scenario, the JRunner graphically navigates down the fixtures tree inside the fixtures tab. The current fixture is highlighted in blue. 
+
 ####1.9.7.1 Manual Navigation to a Fixture
 In order to manually navigate to a fixture press the   “Go to” button. 
 To navigate through to the “failTearDown” methods, press the   “Fail to” method as appears in the JRunner image.
+
 ####1.9.7.2 Setting the Current Fixture without Navigation
 In order to manually set the current fixture without having to navigate to it, select the fixture and press the   “set current” button. 
+
 ####1.9.7.3 Associating a Fixture with a Scenario
 In addition to associating a fixture to a test programmatically, the JRunner user can associate a fixture with a scenario:
 The illustrations below demonstrate the steps required to perform the fixture association. 
@@ -1186,6 +1227,8 @@ The following section discusses how the tests author implements enhancements and
 ###1.10.1 Defining Test Parameters
 The test parameters are “test class members”; these test class members contain setters and getters. 
 ####1.10.1.1    Code Example
+
+~~~~ Java
  package com.aqua.services.multiuser;
  import junit.framework.SystemTestCase;
   /**
@@ -1218,6 +1261,7 @@ The test parameters are “test class members”; these test class members conta
       this.packetSize = packetSize;
     }
   }
+~~~~
 
 **Table 35: Defining Test Parameters Code 
 
@@ -1245,17 +1289,17 @@ JSystem Supported Primitives - float, double, long,ini, Boolean, String.
 ####1.10.2.2    Predefined List of Values
 JSystem supports a “Predefined List of Values” for parameters in following two ways:
 
-•By defining parameter type to be an enum.
+* By defining parameter type to be an enum.
 
-•By defining parameter type to be String and adding the method
+* By defining parameter type to be String and adding the method
 public String[] getParamNameOptions(){..} were ParamName is the name of the parameter.
  
 ####1.10.2.3    List Parameters Code Example
+~~~~ Java
   package com.aqua.services.multiuser;
   import junit.framework.SystemTestCase;
   /**
    * Test list parameters example.
-   * @author goland
    */
   public class TestListParametersExample extends SystemTestCase {08    enum PacketSize {
       SMALL,
@@ -1283,6 +1327,7 @@ public String[] getParamNameOptions(){..} were ParamName is the name of the para
       this.packetSize = packetSize;
     }
   }
+~~~~
 
 **Table 36: Test Parameter Types Code Example**
 
@@ -1299,6 +1344,8 @@ The “PackectSize” parameter value is also visualized as a drop down list, th
 In addition to primitives and lists, JSystem supports “java.io.File” types and “java.util.Date” objects.
 ####1.10.2.6 Supported Objects Code Example
 The code example shows a test with test parameters of type “java.io.File” and “java.util.Date”
+
+~~~~ Java
  package com.aqua.services.multiuser;
  
  import java.io.File;
@@ -1326,6 +1373,7 @@ Case {
      this.createTime = createTime;
    } 
  }
+~~~~
 
 **Table 37: Supported Objects Code Example**
 
@@ -1352,6 +1400,8 @@ As the previous example shows, by default test parameters are shown in the “Ge
 In order to group parameters together open the “javadoc” of the setter method parameters and add the “@section sectionName” annotation.
 ####1.10.3.1 Grouping Parameters in Tabs Code Example
 The code below shows a test in which test parameters are grouped into two tabs “Ping Configuration” and “Ping Destination”.
+
+~~~~ Java
  package com.aqua.services.multiuser;
  
  import junit.framework.SystemTestCase;
@@ -1386,6 +1436,7 @@ The code below shows a test in which test parameters are grouped into two tabs �
      this.packetSize = packetSize;
    }
  }
+~~~~
 
 **Table 38: Grouping Parameters in Tabs Code Example**
 
@@ -1404,24 +1455,29 @@ As can be seen, the “General” tab was replaced with two new tabs:
 In order to control the order of the tabs in the parameters panel add the method:
 ####1.10.3.4 Ordering Tabs Code Example
 The code shows an example implementation of the method “sectionOrder” which signals the JRunner the order of parameters tabs.
+
+~~~~ Java
  public String[] sectionOrder() {
    return new String[]{"Tab1","Tab2”};
  }
+~~~~
 
 **Table 39: Ordering Tabs Code Example**
 
- 
+
 ###1.10.4 Test Annotations 
 Tests annotations provide the JRunner additional information about how to present test metadata.
 ####1.10.4.1 Filtering and Ordering Parameters
 A typical test class includes a series of test methods; each method uses a subset of test class members. In order for the test to signal the JRunner, the required parameter for the test is the “@params.include annotation” method.
 
 ####1.10.4.2 Filtering and Ordering Code Example
+
+~~~~ Java
  package com.aqua.services.multiuser;
  import java.io.File;
  import junit.framework.SystemTestCase;
  /**
-  * Params.include example * @author goland
+  * Params.include example 
   */
   public class TestParamsIncludeExample extends SystemTestCase {
    private String pingDestination;
@@ -1464,6 +1520,7 @@ A typical test class includes a series of test methods; each method uses a subse
      this.folder = folder;
    }
  }
+~~~~
 
 **Table 40: Filtering and Ordering Code Example**
 
@@ -1484,12 +1541,13 @@ Note: If both annotations are used the “params.exclude” is ignored.
 As illustrated in the previous examples the tests appear in the scenario with the “class name” and “method name”.
 In certain cases there is a requirement for the scenario to be more descriptive. This can be achieved by implementing the “@TestProperties” annotation.
 ####1.10.4.5.1  Code Example
+
+~~~~ Java
  package com.aqua.services.multiuser;
  import jsystem.framework.TestProperties;
  import junit.framework.SystemTestCase;
  /**
   * TestProperties annotation example.
-  * @author goland
   */
  public class TestPropertiesAnnotationExample extends SystemTestCase {
    private String pingDestination;
@@ -1520,6 +1578,7 @@ In certain cases there is a requirement for the scenario to be more descriptive.
      this.packetSize = packetSize;
    }
  }
+~~~~
 
 **Figure 83: Test Properties Annotation Code Example**
 
@@ -1548,6 +1607,8 @@ This method receives the “HashMap<String,Parameter> map” of the test method 
 By operating on the parameter instance the programmer can enable and or disable parameters, change its description, tab grouping, type and value.
 ####1.10.5.1 Test Parameters Customization Code Example
 The code is an example of the Implementation of the “handleUIEvent” method. 
+
+~~~~ Java
  package com.aqua.services.multiuser;
  import java.io.File;
  import java.util.HashMap;
@@ -1624,6 +1685,7 @@ The code is an example of the Implementation of the “handleUIEvent” method.
      this.recursive = recursive;
    }
  }
+~~~~
 
 **Table 41: Advanced Test Parameters Customization**
 
@@ -1632,25 +1694,28 @@ The” DynamicUpdateDemonstration” class contains one test method: the “test
 ####1.10.5.3 Understanding the “handleUIEvent” Method Implementation 
 The following code examples helps explain the implementation of the “handleUIEvent” method, as it appears in the previous code example.
 The code demonstrates the map retrieval function of the “File” and “File 2” Parameter instance representing each test parameter.
-
-    1 Parameter fileParameter = map.get("File"); 
-    2     Parameter file2Parameter = map.get("File2");
-    3     Parameter recursiveParameter =map.get("Recursive");
-
+~~~~ Java
+    Parameter fileParameter = map.get("File"); 
+    Parameter file2Parameter = map.get("File2");
+    Parameter recursiveParameter =map.get("Recursive");
+~~~~
 **Table 42: handleUIEvent Code Example **
 
 If the value of files is “null” the code automatically replaces it with empty string.
 
-    1 if (fileParameter.getValue() == null){
-    2       fileParameter.setValue("");
-    3     }
-    4     if (file2Parameter.getValue() == null){
-    5       file2Parameter.setValue("");    
-    6 }
-
+~~~~ Java
+if (fileParameter.getValue() == null){
+    fileParameter.setValue("");
+}
+if (file2Parameter.getValue() == null){
+    file2Parameter.setValue("");    
+}
+~~~~
 **Table 43: getValue Code Example   **
 
 If the file parameter points to a directory set description such as “Source folder” if the directory is not present or it does not exist it is set it to “Source file”
+
+~~~~ Java
  if (fileObject.isDirectory()){
        fileParameter.setDescription("Source folder");
      }else {
@@ -1661,17 +1726,18 @@ If the file parameter points to a directory set description such as “Source fo
      }else {
        file2Parameter.setDescription("Source file");
      }
-
+~~~~
 **Table 44: null Replace Code Example**
  
 If both the file parameters point to a directory then the code sets the recursive parameter to be editable if not it is disabled.
 
-    1 if (file2Object.exists() && file2Object.isDirectory() && fileObject.exists() && fileObject.isDirectory()){
-    2       recursiveParameter.setEditable(true);
-    3     }else {
-    4       recursiveParameter.setEditable(false);
-    5     }
-
+~~~~ Java
+    if (file2Object.exists() && file2Object.isDirectory() && fileObject.exists() && fileObject.isDirectory()){
+        recursiveParameter.setEditable(true);
+    } else {
+        recursiveParameter.setEditable(false);
+    }
+~~~~
 **Table 45: Point to Directory Code Example**
 
 ###1.10.6   Test and Parameters Annotations
@@ -1679,72 +1745,73 @@ Jsystem provides an extended “TestProperties” annotation called the “Param
 ####1.10.6.1    Annotations Usage
 An annotation should be written just above the method it relates to, if there is also a “javadoc” for the method it should be between them.
 For example,
-
-    1 /**
-    2    * Test the parameters feature
-    3    * 
-    4    */
-    5   @TestProperties(name = "check that one parameter is visible")
-    6   public void testOneParamAndGibrish(){
-    7     report.report("report something");
-    8   }    
-
+~~~~ Java
+     /**
+       * Test the parameters feature
+       * 
+       */
+    @TestProperties(name = "check that one parameter is visible")
+    public void testOneParamAndGibrish(){
+        report.report("report something");
+    }    
+~~~~
 **Table 46: Annotations Code Example**
 
 Note: all annotation fields can be written in any order, comma separated.    
 
  
 ####1.10.6.1.1 Code Example
-
-    1 @TestProperties(name = "check that one parameter is visible",  
-    2        paramsInclude={"intValue"})
-    3   public void testOneParamAndGibrish(){
-    4     report.report("report something");
-    5   }  
-
+~~~~ Java
+    @TestProperties(name = "check that one parameter is visible",paramsInclude={"intValue"})
+    public void testOneParamAndGibrish(){
+        report.report("report something");
+    }  
+~~~~
 **Table 47: Annotations Code Example 2**
 
 ###1.10.7 @Test Properties Annotation
 TestProperties annotation is added before a test method and supports the following fields.
 
-1.name – a meaningful test name, displayed on the Scenario tree and in the html logs. String.
+1. name – a meaningful test name, displayed on the Scenario tree and in the html logs. String.
 
-2.Group - used for filtering tests in the JRunner and String array.
+1. Group - used for filtering tests in the JRunner and String array.
 
-3.returnParam – used to define return parameters used by the flow control and String array.
+1. returnParam – used to define return parameters used by the flow control and String array.
 
-4.paramsInclude – defines which test parameters are visible in the JRunner GUI for the test method. (An empty string means "reveal no parameters"). String array.
+1. paramsInclude – defines which test parameters are visible in the JRunner GUI for the test method. (An empty string means "reveal no parameters"). String array.
 
-5.paramsExclude - defines which test parameters are not visible in the JRunner GUI for the test method. (An empty string means "reveal all parameters"). String array.
+1. paramsExclude - defines which test parameters are not visible in the JRunner GUI for the test method. (An empty string means "reveal all parameters"). String array.
 
-Note: “paramsInclude” has priority and overrides “paramsExclude”.
-Note: The correct syntax for an empty parameters list is “paramsInclude={""}” and not “paramsInclude={}”. The same is true for “paramsExclude”.
+**Note:** “paramsInclude” has priority and overrides “paramsExclude”.
+**Note:** The correct syntax for an empty parameters list is “paramsInclude={""}” and not “paramsInclude={}”. The same is true for “paramsExclude”.
 
  
 ####1.10.7.1 @TestProperties Annotation Code Example
 The following code example refers to test property items four and five in the previous section called “Test Properties Annotations”.
 The following code excerpt is an example of a method in earlier JSystem versions.
 
-    1 /**
-    2    * Test the parameters feature
-    3    * @params.include intParam stringParam
-    4    */
-    5   public void testEmptyInclude(){
-    6     report.report("intParam = "+intParam);
-    7   }
-
+~~~~ Java
+     /**
+       * Test the parameters feature
+       * @params.include intParam stringParam
+     */
+    public void testEmptyInclude(){
+        report.report("intParam = "+intParam);
+    }
+~~~~
 **Table 48: Old Code Example**
 
 The following code excerpt is an example of a method in JSystem version 5.1.
 
-    1 /**
-    2    * Test the parameters feature
-    3    */
-    4       @TestProperties(paramsInclude = {"intParam","stringParam"})
-    5   public void testEmptyInclude(){
-    6     report.report("intParam = "+intParam);
-    7   }
-
+~~~~ Java
+     /**
+       * Test the parameters feature
+       */
+    @TestProperties(paramsInclude = {"intParam","stringParam"})
+    public void testEmptyInclude(){
+        report.report("intParam = "+intParam);
+    }
+~~~~
 **Table 49: New JSystem 5.1 Method Code Example**
 
  
@@ -1757,25 +1824,25 @@ The “ParameterProperties” annotation is added before a parameter setter and 
 
 ####1.10.8.1 @ParameterProperties Annotation Code Example
 Setter code example as it appears in earlier JSystem versions.
-
-    1 /**
-    2  * the user name for the DB
-    3    * @section MySection
-    4    */
-    5   public void setStringParam(String stringParam) {
-    6     this.stringParam = stringParam;
-    7   }
-
+~~~~ Java
+     /**
+      * the user name for the DB
+      * @section MySection
+      */
+    public void setStringParam(String stringParam) {
+        this.stringParam = stringParam;
+    }
+~~~~
 **Table 50: Parameter Properties Old Code Example**
 
 Parameter properties code example in JSystem version 5.1.
 
-    1 @ParameterProperties(section="MySection",  
-    2                      description=" the user name for the DB")
-    3 public void setStringParam(String stringParam) {
-    4     this.stringParam = stringParam;
-    5   }
-
+~~~~ Java
+     @ParameterProperties(section="MySection",description=" the user name for the DB")
+     public void setStringParam(String stringParam) {
+        this.stringParam = stringParam;
+     }
+~~~~
 **Table 51: New Parameters Property Code Example**
 
  
@@ -1786,9 +1853,9 @@ In addition to instancing a system object the framework can also manages the sys
 When a system object is fetched for the first time, it is entered into the internal system map. The next time that the system object is requested there is no need to re-initiate the system object; it is simply fetched from the internal system map. 
 System objects run in one of two life time modes:
 
-1.Test life time
+1. Test life time
 
-2.Permanent life time.
+1. Permanent life time.
 
 When running in “test life time” mode, the system object is disposed at the end of each test. As a result, the “close()” method is called at the end of the test. The next time the system object is requested using the “getSystemObject” method; the system object is instantiated again. When running in “permanent life time” mode system object it is disposed of before the test JVM is disposed. 
 The default system object life time mode is “permanent lifetime”.
@@ -1809,6 +1876,8 @@ An example of a system object that implements the “TestListener” interface i
 The “addError”, “addFaiilure,endTest” and “startTest” are “TestListener” methods. The “startTest” and “endTest” are invoked whenever a test starts and or ends the “addFError” is called whenever a test fails due to execution error; the “addFailure” method is called whenever a test fails due to assertion problem.
 ####1.10.12.1   TestListener Class Code Example
 Below is a code 
+
+~~~~ Java
  package com.aqua.services.systemobject;
  import jsystem.framework.system.SystemObjectImpl;
  import jsystem.utils.FileUtils;
@@ -1864,6 +1933,7 @@ Below is a code
      // TODO Auto-generated method stub
    }
  }
+~~~~
 
 ##1.11  Additional Services
 The JSystem Automation Platform contains additional smaller services that are used for a wide range of testing purposes. They include run properties and summary properties.
@@ -1871,6 +1941,8 @@ The JSystem Automation Platform contains additional smaller services that are us
 ###1.11.1 RunProperties
 Run properties are required in order to enable tests to communicate with each other during a JSystem run. These run properties exist in the context of the test run and are automatically cleared when the test run finishes. In a typical operating setup of the RunProperties service, one test can set a property and another test can read the property and verify its value simultaneously.
 ####4.11.1.1 Setting the Run Property Code Example
+
+~~~~ Java
    /**
     * Run properties are properties which
     * purpose is to help tests to share information.
@@ -1882,46 +1954,49 @@ Run properties are required in order to enable tests to communicate with each ot
    public void testRunProperties() throws Exception {
      RunProperties.getInstance().setRunProperty("myProp", "val1");
    }
+~~~~
 
 **Table 53: Additional Services Code Example**
 
 ####4.11.1.2 Reading Property Value Code Example
 
-    1   /**
-    2    * When running this test after {@link #testRunProperties()},
-    3    * the value of val will be 'val1'
-    4    */
-    5   public void testRunPropertiesSecondTest() throws Exception {
-    6     String val = RunProperties.getInstance().getRunProperty("myProp");
-    7     assertEquals(val,"val1");
-    8   }
-
+~~~~ Java
+       /**
+        * When running this test after {@link #testRunProperties()},
+        * the value of val will be 'val1'
+        */
+       public void testRunPropertiesSecondTest() throws Exception {
+           String val = RunProperties.getInstance().getRunProperty("myProp");
+           assertEquals(val,"val1");
+       }
+~~~~
 **Table 54: Reading Properties Code Example**
 
 ###4.11.2 Summary Properties
 Summary properties are run properties that are not deleted between test runs. These summary properties are set by tests and not read by other tests, they are used by two other JSystem services:
 
-•The HTML JReporter
+* The HTML JReporter
 
-•The JRunner publisher
+* The JRunner publisher
 
 The summary properties service has four pre defined properties that are created by the framework:
 
-1.Date – Scenario execution start date and time. 
+1. Date – Scenario execution start date and time. 
 
-2.Station – Machine IP.
+1. Station – Machine IP.
 
-3.User – User name taken from local machine.
+1. User – User name taken from local machine.
 
-4.Version – Version of a tested product. The default setting is set to “unknown”.
+1. Version – Version of a tested product. The default setting is set to “unknown”.
 ####4.11.2.1    Summary Properties Code Example
 The values of all built-in summary properties can be overridden by the programmer. In order to set the summary properties write the following code:
 
-    1   /**    */
-    3   public void testSummaryProperty() throws Exception {
-    4     Summary.getInstance().setProperty("permanentProperty", "propValue");  
-    5        }en 
-
+~~~~ Java
+       /**    */
+       public void testSummaryProperty() throws Exception {
+           Summary.getInstance().setProperty("permanentProperty", "propValue");  
+       }
+~~~~
 **Table 55: Summary Property Code Example**
 
  
@@ -1937,34 +2012,4 @@ For a more in depth understanding of a “Publish Event” see Working with the 
 
 ##4.12  Additional Language Support
 The JSystem framework includes infrastructure for developing plug-ins for scripting languages (see …). Using this infrastructure we have created a plug-in for running Jython tests.
-
-###4.12.1   Jython Test Support
-Jython (www.jython.org) is a Java implementation of the Python scripting language (www.python.org). Its concise syntax and dynamic nature makes it a perfect fit for writing test cases and the latest version of JSystem allows the test author to use it to write JSystem system tests.
-A test in Jython is written as a class in a *.py file using Jython's “unittest”, a library for running unit tests in Jython and Python, similar to JUnit for Java.
-The following example test is written in Jython using an imaginary system object that can check for the existence of a file in a directory:
- import unittest
- from jyutils import *
- class FileTests(SystemTestCase):
-     __parameters__ = dict(
-         directory = Parameter(),
-         file = Parameter()
-     )
-         def setUp(self):
-         self.sysobj = system.getSystemObject("fileChecker")
-         def test1(self):
-         report.report("Directory : %s" % self.directory)
-         report.report("File : %s" % self.file)
-          self.assertTrue(self.sysobj.isFileInDir(self.file, self.directory))
-
-**Table 56: Jython Code Example**
- 
-####4.12.1.1 Writing Jython Tests
-Each Jython test file should start with the jyutils import * form line, in order to allow the tests access to various JSystem features. Each file should contain one or more class, each extending the “SystemTestCase”. Similar to JUnit (version 3) the tests are described in methods whose names start with the word test, with “setUp” called before each test method is run and a “teardown” method is called after each test.
-The user can define parameters for the test that will be displayed in the JRunner user interface by creating a __parameters__ static data member, which is a “dict” of parameter names mapped to the “Parameter” objects. The parameter values are accessible as data members in the test methods themselves (see references to “self.file” and “self.directory” above).
-Jython test files should be put in a subdirectory of the current project path alongside the "*.class files of the Java tests.
-The user can create scenarios that mix Jython test cases and regular JUnit test cases. In order to use the new Jython capabilities, add the following line to the “jsystem.properties” file.
-
-    1 script.engines=jsystem.framework.scripts.jython.JythonScriptEngine
-
-**Table 57: JSystem Properties File**
 
