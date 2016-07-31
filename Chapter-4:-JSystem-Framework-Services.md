@@ -515,17 +515,17 @@ The SUT file defines two system objects “hellowWorld” and “helloWorld2”,
 ##4.5   Reports
 The JSystem report service provides a broad range of features and functions that enable the user to easily configure the reporting mechanism to the project requirements, they include:
 
-•HTML based reporting mechanism.
+* HTML based reporting mechanism.
 
-•Easily add graphs and diagrams.
+* Easily add graphs and diagrams.
 
-•Easily add attachments and links.
+* Easily add attachments and links.
 
-•Hierarchical structure.
+* Hierarchical structure.
 
-•Rich report UI (html hierarchy, links, graphs and formatting).
+* Rich report UI (html hierarchy, links, graphs and formatting).
 
-•Pluggable framework.
+* Pluggable framework.
 
 The Reporting service is an important element required for the visibility of an automation project. The reporting mechanism enables the user to quickly analyze the cause of any test execution failure. 
 Note: It is recommended that the user establishes a reporting convention before the commencement of an automation project.
@@ -554,30 +554,34 @@ The reporter service is used by the framework as a means to connect into test fl
  
 ####4.5.1.3 Test Code Example
 The code example illustrates a simple traffic test that generates traffic and then analysis it. The purpose of this piece of code is to demonstrate how the reporter usage is incorporated into the test code.
+
+~~~~ Java
     /**
      * Simple play.
-      *
-       */
-    public void testSimplePlay() throws Exception {
-      /*
+     *
+     */
+    
+     public void testSimplePlay() throws Exception {
+     /*
       * Send burst of 100 packets, test that 100 packets received
-       */
-   report.report("Set transmit rate to 100 packets per second");
-   tg.port[0].ps[0].setRatePPS(100);
-   tg.port[1].ps[0].setRate(200);
-    report.step("Set burst size to 100 packets");
-   tg.port[0].ps[0].setBurstMode(100);        
-   report.step("Set port 0 to send packets");
-   tg.aPlay.setPlayers(new int[] {0}); 
-   report.step("Set port 1 to receive packets");
-   tg.aPlay.setReceivers(new int[] {1});    
-   report.step("Set modes, play and analyze");
-   tg.aPlay.setModes(false, false, false, false);
-  tg.aPlay.play();
- 
- tg.aPlay.analyze(new TrafficCounter(1, EthernetPortCounters.RECIEVE_PACKETS, 100, 0.1));
-   tg.aPlay.analyze(new TrafficCounter(1, EthernetPortCounters.DATA_INTEGRITY_ERRORS, 0, 0));
+      */
+          report.report("Set transmit rate to 100 packets per second");
+          tg.port[0].ps[0].setRatePPS(100);
+          tg.port[1].ps[0].setRate(200);
+          report.step("Set burst size to 100 packets");
+          tg.port[0].ps[0].setBurstMode(100);        
+          report.step("Set port 0 to send packets");
+          tg.aPlay.setPlayers(new int[] {0}); 
+          report.step("Set port 1 to receive packets");
+          tg.aPlay.setReceivers(new int[] {1});    
+          report.step("Set modes, play and analyze");
+          tg.aPlay.setModes(false, false, false, false);
+          tg.aPlay.play();
+          tg.aPlay.analyze(new TrafficCounter(1, EthernetPortCounters.RECIEVE_PACKETS, 100, 0.1));
+          tg.aPlay.analyze(new TrafficCounter(1, EthernetPortCounters.DATA_INTEGRITY_ERRORS, 0, 0));
    }
+
+~~~~
 
 **Table 13: Reports Code Example**
  
@@ -606,15 +610,17 @@ The following section will demonstrate the reporter API functionality and show h
 In order to run the JSystem Report example shown, the programmer writes the following piece of code in “Eclipse” and compiles the code. The user can run the code example from within either the “Eclipse” or “JSystem” environments.
 ####1.6.1.1 Basic Reporter Code Example
 
-    1 /**    * Demonstrates basic reporter methods.
-    2     */
-    3    public void testReporterBasics() throws Exception{
-    4      //Logs simple reporter message 
-    5      report.report("message title");
-    6    
-    7      //Logs a report message with title and internal content with success status
-    8      report.report("message title","internal message",true);
-    9    }
+~~~~ Java
+/**    * Demonstrates basic reporter methods.
+       */
+public void testReporterBasics() throws Exception{
+    //Logs simple reporter message 
+    report.report("message title");
+       
+    //Logs a report message with title and internal content with success status
+    report.report("message title","internal message",true);
+}
+~~~~
 
 **Table 15: HTML Reporter Basic Code Example**
 
@@ -632,12 +638,14 @@ The second layer of the test is accessed by pressing the highlighted “Blue” 
 The following code example demonstrates the implementation of either a test warning status indicator or a test fail status indicator in the HTML browser application after compilation.
 ####1.6.2.1 Test Status Code Example
 
-    1 /**
-    1     * Demonstrates reporter message which causes test to       fail or to be in warning status
-    2    */
-    3    public void testReporterWithErrors() throws Exception{
-    4      report.report("report with error","internal message",Reporter.FAIL /** Reporter.WARNING */);
-    5    }
+~~~~ Java
+/**
+  * Demonstrates reporter message which causes test to       fail or to be in warning status
+*/
+public void testReporterWithErrors() throws Exception{
+    report.report("report with error","internal message",Reporter.FAIL /** Reporter.WARNING */);
+}
+~~~~
 
 **Table 16: Test Success Status Code Example**
 
@@ -650,12 +658,14 @@ The screen shot illustrates the result of the “Warning” and “Fail” code 
 The following code example demonstrates the implementation of a test fail status indicator with an exception status indicator in the HTML browser application after compilation.
 ####1.6.3.1 Logging Exceptions Code Example
 
-    1  /**
-    2    * Demonstrates reporter message which causes test to fail with an exception.
-    3     */
-    4   public void testReporterWithException() throws Exception{
-    5     report.report("report with exception",new Exception("An error"));
-    6    }
+~~~~ Java
+/**
+  * Demonstrates reporter message which causes test to fail with an exception.
+  */
+public void testReporterWithException() throws Exception{
+    report.report("report with exception",new Exception("An error"));
+}
+~~~~
 
 **Table 17: Failure with an Exception Code Example**
 
@@ -673,6 +683,8 @@ The snapshot shows the HTML report when drilling down into the exception.
 ###1.6.4 Steps
 The code example demonstrates the use of steps; steps are reflected in two places, they are saved in the JReporter application database, and displayed in the test summary report in the JReporter application.
 ####1.6.4.1 Steps Code Example
+
+~~~~ Java
    /**
      * Demonstrates step usage.
      * Steps are reflected in two places:
@@ -684,6 +696,7 @@ The code example demonstrates the use of steps; steps are reflected in two place
     public void testReporterStep() throws Exception{
       report.step("step description");
     }
+~~~~
 
 **Table 18: Steps Code Example**
 
@@ -699,12 +712,14 @@ Note: In order to perform this function there is a utility class that copies the
 ####1.6.5.1 Links Code Example
 The code example demonstrates linking a file in the reporter.
 
-    1  /**
-    2    */
-    3    public void testReporterAddLinkToAFile() throws Exception{
-    4      File f =station.getFile("myFile.txt");
-    5      ReporterHelper.copyFileToReporterAndAddLink(report, f, "Link to file");
-    6    }
+~~~~ Java
+  /**
+    */
+  public void testReporterAddLinkToAFile() throws Exception{
+      File f =station.getFile("myFile.txt");
+      ReporterHelper.copyFileToReporterAndAddLink(report, f, "Link to file");
+  }
+~~~~~
 
 **Table 19: Links Code Example**
 
@@ -721,18 +736,21 @@ The screen shot shows the HTML page that opens after pressing the “Link to fil
 ###1.6.6    Graphs
 This piece of code demonstrates the integration of an HTML visual graph element to the report structure.
 ####1.6.6.1.1   Code Example
+
+~~~~ Java
   /**
-     * Demonstrates report with graph.
-     */
-    public void testReportWithAGraph() throws Exception{
-      Graph graph = GraphMonitorManager.getInstance().allocateGraph(
+    * Demonstrates report with graph.
+    */
+ public void testReportWithAGraph() throws Exception{
+     Graph graph = GraphMonitorManager.getInstance().allocateGraph(
           "Dummy graph of number of recieved packets in ping operation over time", "received packets");
-      for (int i = 0; i < 10;i++) {
-        int receive = new Random().nextInt();
-        graph.add("receive", i, receive);      
+     for (int i = 0; i < 10;i++) {
+         int receive = new Random().nextInt();
+         graph.add("receive", i, receive);      
       }
       graph.show(report);  
     }
+~~~~
 
 **Table 20: Test Report Graph Code Example**
 
@@ -746,22 +764,25 @@ The compiled code executes the following HTML graph within the JReporter.
 The report API enables the programmer to create a hierarchical report where by each level contains a link to the next level. By implementing the leveling function the user can build clean focused reports. 
 ####1.6.7.1 Levels Code Example
 Each level of the report contains a link to the next level, using the leveling code example, the user can build cleaner and more focused reports.
+
+~~~~ Java
  /**
-     */
-    public void testReportWithLeveling() throws Exception{
+   */
+  public void testReportWithLeveling() throws Exception{
       report.startLevel("first level", Reporter.MainFrame);
       report.report("message in level 1");
       report.startLevel("second level", Reporter.CurrentPlace);
       report.report("message in level 2");
       report.startLevel("third level", Reporter.CurrentPlace);
-    report.report("message in level 3");
+      report.report("message in level 3");
       report.stopLevel();
       report.report("another message in level 2");
-     report.stopLevel();
+      report.stopLevel();
       report.report("another message in level 1");
       report.stopLevel();
       report.report("message in main report page");
-    }
+  }
+~~~~
 
 **Table 21: Report API Code Example**
 
@@ -783,11 +804,13 @@ The code method illustrates the usage of pop-up interactive messages from within
 ####1.6.8.1 Interactive Messages Code Example
 This method shows how to add a pop up interactive messages to the user interface using the reporter API.
 
-    1  /**   
-    2    public void testInteractiveMessage() throws Exception{
-    3      int res = report.showConfirmDialog("Confirm Dialog","Continue test?",JOptionPane.YES_NO_OPTION,JOptionPane.INFORMATION_MESSAGE);
-    4      report.step("user reply = " + res);
-    5    }
+~~~~ Java
+/**   
+public void testInteractiveMessage() throws Exception{
+    int res = report.showConfirmDialog("Confirm Dialog","Continue test?",JOptionPane.YES_NO_OPTION,JOptionPane.INFORMATION_MESSAGE);
+    report.step("user reply = " + res);
+}
+~~~~
 
 **Table 22: Reporter API Popup Code Example**
     
@@ -816,6 +839,8 @@ The components that comprise the analysis process are as follows:
 The code example illustrates a simple traffic test that generates traffic and then analysis it. The purpose of this piece of code is to demonstrate how analyzers are used.
 ####1.7.1.2 Simple Traffic Code Example
 In the code example “testIsFileExists”, the programmer activates the “dir” operation of the system object. The result of the operation defines the object on which the analysis is performed. 
+
+~~~~ Java
   /**
      * Checks whether file <code>fileToFind</code> exists in 
      * <code>folder</code>.
@@ -826,6 +851,7 @@ In the code example “testIsFileExists”, the programmer activates the “dir�
       station.dir(getFolder());
       station.analyze(new SimpleTextFinder(getFileToFind()));
  }
+~~~~
 
 **Table 23: Simple Traffic Code Example**
 
@@ -835,12 +861,15 @@ In order to perform an analysis the programmer activates the analyzer using the 
 If the analysis performed is successful the reporter service will produce a positive result. If unsuccessful an error indication will be reported and the system object will throw an assertion exception.
 ####1.7.2.1 Directory Operation Code Example
 In the code example the stations system object uses the Cli system object to send the “dir” command, it then takes the command results and defines them to be the data on which the analysis is performed, this is achieved by activating the “setTestAgainstObject” method.
+
+~~~~ Java
   public void dir(String folderName) throws Exception {
-     CliCommand cmd = new CliCommand("dir " + folderName);
-     cmd.addErrors("unknown command");
-     cliConnection.handleCliCommand("dir " + folderName, cmd);
-  setTestAgainstObject(cmd.getResult());
+      CliCommand cmd = new CliCommand("dir " + folderName);
+      cmd.addErrors("unknown command");
+      cliConnection.handleCliCommand("dir " + folderName, cmd);
+      setTestAgainstObject(cmd.getResult());
  }
+~~~~
 
 **Table 24: Directory Operation Code Example**
 
@@ -853,38 +882,44 @@ The following Guidelines refer to analysis “() method” implementation:
 1.In order to signal the JSystem framework if the analysis has failed or succeeded, the programmer must set the status class member field to a true or false value. False = failure and true = success. 
 
 2.Implementing the title and message fields. The “title” class member should be set with the summary of the analysis results. The “message” class member is usually used in the case of an analysis failure and is set with the “toString()” of operation results.
+
+~~~~ Java
  /**
   * Simple analyzer example
-  * @author goland
   */
+
 public class SimpleTextFinder extends AnalyzerParameterImpl {
-   private String txtToFind;
-   int result;
-   public SimpleTextFinder(String txtToFind){
-     this.txtToFind = txtToFind;
-   }
-   public void analyze() {
-     String txt = testAgainst.toString();
-     if (StringUtils.isEmpty(txt)){
-       title = "No text was given to analyzer";
-       status= false;
-      return;
+    private String txtToFind;
+    int result;
+    
+    public SimpleTextFinder(String txtToFind){
+        this.txtToFind = txtToFind;
     }
-     if (txt.indexOf(txtToFind) > 0){
-       title = "Text " + txtToFind + " was found";
-       status = true;
-       return;
-     }
-     title = "Text " + txtToFind + " was not found found";
-     message = txtToFind;
-     status = false;
-     result = 5;
-   }
+   
+    public void analyze() {
+        String txt = testAgainst.toString();
+        if (StringUtils.isEmpty(txt)){
+            title = "No text was given to analyzer";
+            status= false;
+            return;
+        }
+        if (txt.indexOf(txtToFind) > 0){
+            title = "Text " + txtToFind + " was found";
+            status = true;
+            return;
+        }
+     
+        title = "Text " + txtToFind + " was not found found";
+        message = txtToFind;
+        status = false;
+        result = 5;
+    }
  
-   public int getResult(){
-     return result;
-   }
+    public int getResult(){
+        return result;
+    }
  }
+~~~~
 
 **Table 25: Simple Analyzer Code Example**
  
@@ -895,7 +930,9 @@ There are two options that the programmer can implement in order to prevent JSys
 1.Before analysis, activate the method “station.setThrowException(false);”
 
 2.In order to see the method documentation use the following analysis method “station.analyze(analyzer,false,false);”
- /**
+
+~~~~ Java 
+/**
   * Analyze the result. Report analysis results to the reporter
     * 
     * @param parameter
@@ -910,6 +947,8 @@ There are two options that the programmer can implement in order to prevent JSys
     */
    @SuppressWarnings("unchecked")
    public void analyze(AnalyzerParameter parameter, boolean silent, boolean throwException) throws AnalyzerException {
+
+~~~~
 
 **Table 26: Advanced Analyzer Report Result Code**
 
@@ -1196,13 +1235,10 @@ Note:  The setter javadoc for the parameter definitions appears in the descripti
 ###1.10.2 Test Parameters Types
 JSystem supports the following test parameter types:
 
-•Primitive
-
-•Close Lists
-
-•java.util.File
-
-•java.util.Date
+* Primitive
+* Close Lists
+* java.util.File
+* java.util.Date
 
 ####1.10.2.1 Primitives
 JSystem Supported Primitives - float, double, long,ini, Boolean, String.
