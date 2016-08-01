@@ -556,6 +556,7 @@ Advanced Functionality Overview on page 227.
 ####4.5.1.1 Using the Reporter Service
 When the JSystem framework is run, it automatically starts the report service. The user writes a test/system objects, within the test code the user then activates the Reporter Listeners Manager. Once the test has been written and is complete the user can now implement the test within a scenario. 
 The user now runs the scenario and the report service automatically runs and begins to track report events. The report events arrive to the report service and are transferred to the various Reporters as is shown in the illustration.
+
 ####4.5.1.2 Test Flow Functionality
 The reporter service is used by the framework as a means to connect into test flow and to enable the “pause” and “graceful stop” functions. In addition to the direct benefits of using the JReporter system that provides a rich and informative test log, it is important to use the JReporter service to generate increased behavioral test functionality by implementing the “pause” and “graceful stop” features.
  
@@ -632,7 +633,7 @@ public void testReporterBasics() throws Exception{
 **Table 15: HTML Reporter Basic Code Example**
 
  
-####1.6.1.2 Screen Shot
+####1.6.1.2 Screenshot
 The HTML browser screen shot illustrates the result of the basic code example above.
  
 **Figure 58: HTML Basic Code Test Example**
@@ -641,8 +642,10 @@ The second layer of the test is accessed by pressing the highlighted “Blue” 
 
  
 **Figure 59: HTML Basic Code Level 2 Test Example**
+
 ###1.6.2    Changing the Test Success Status
 The following code example demonstrates the implementation of either a test warning status indicator or a test fail status indicator in the HTML browser application after compilation.
+
 ####1.6.2.1 Test Status Code Example
 
 ~~~~ Java
@@ -761,7 +764,7 @@ This piece of code demonstrates the integration of an HTML visual graph element 
 
 **Table 20: Test Report Graph Code Example**
 
-####1.6.6.1.2   Graph Screen Shot
+####1.6.6.1.2   Graph Screenshot
 The compiled code executes the following HTML graph within the JReporter.
 
  
@@ -794,8 +797,8 @@ Each level of the report contains a link to the next level, using the leveling c
 **Table 21: Report API Code Example**
 
  
-####1.6.7.2  Test Report Levels Screen Shot
-The screen shot of the HTML report shows the “testReportWithLeveling” test.
+####1.6.7.2  Test Report Levels Screenshot
+The screenshot of the HTML report shows the “testReportWithLeveling” test.
 The main page of the test report has a link in it “first level” by pressing it the user will be directed to the test’s first level page.
 
  
@@ -866,6 +869,7 @@ In the code example “testIsFileExists”, the programmer activates the “dir�
 ###1.7.2 Analyzer Methodology 
 In order to perform an analysis the programmer activates the analyzer using the analyze method.
 If the analysis performed is successful the reporter service will produce a positive result. If unsuccessful an error indication will be reported and the system object will throw an assertion exception.
+
 ####1.7.2.1 Directory Operation Code Example
 In the code example the stations system object uses the Cli system object to send the “dir” command, it then takes the command results and defines them to be the data on which the analysis is performed, this is achieved by activating the “setTestAgainstObject” method.
 
@@ -968,6 +972,7 @@ The monitor thread is a parallel thread to the test itself that enables the user
 
 ###1.8.1 Writing a Monitor
 In order to implement a monitor the programmer has to extend the monitor class and implement monitor logic in the “run()” method. 
+
 ####1.8.1.1 Monitor Class Code Example
 The example illustrates a monitor class; the run method of the monitor class sends a request to the framework for the station system object. The system object then activates a ping operation from the machine represented by the station system object to the address provided by the ping monitor, after performing ping the monitor analyzes ping results.
 
@@ -1047,14 +1052,16 @@ public class ExampleFixture extends Fixture {
 **Table 28: Writing a Fixture Code Example**
 The setup method is activated when navigating to the fixture; the “tearDown” method is activated when navigating from the fixture to another fixture. The “failTearDown” method is activated when navigating to another fixture after test failure.
 
-Reference: For more information regarding fixture navigation see Fixture Navigation, on page 110.
+*Reference:* For more information regarding fixture navigation see Fixture Navigation, on page 110.
  
 ###1.9.3 Creating Fixtures Hierarchy
 In order to create a fixture hierarchy the programmer must set the fixture’s parent by calling the “setParentFixture” method in the fixture constructor. 
 
 ~~~~ Java
 package com.aqua.services.fixtures;
+
 import jsystem.framework.fixture.Fixture;
+
 public class ExampleFixture extends Fixture {
     public ExampleFixture() {
         setParentFixture(ParentExampleFixture.class);
@@ -1083,6 +1090,7 @@ In order to signal the system to navigate to a certain fixture before running th
 
 ~~~~ Java
 package com.aqua.services.fixtures;
+
 import junit.framework.SystemTestCase;
 
 public class FixturesDemonstrationTest extends SystemTestCase {
@@ -1299,34 +1307,43 @@ public String[] getParamNameOptions(){..} were ParamName is the name of the para
 ####1.10.2.3    List Parameters Code Example
 ~~~~ Java
   package com.aqua.services.multiuser;
+  
   import junit.framework.SystemTestCase;
   /**
    * Test list parameters example.
    */
-  public class TestListParametersExample extends SystemTestCase {08    enum PacketSize {
+  public class TestListParametersExample extends SystemTestCase {
+
+  enum PacketSize {
       SMALL,
       MEDIUM,
       BIG;
     } 
+
     private String pingDestination;
     private PacketSize packetSize;
+    
     public void testPingWithLists() throws Exception{
      report.report("Test ping");
     } 
+    
     public String getPingDestination() {
       return pingDestination;
-   }
+    }
  
-   public String[] getPingDestinationOptions(){
-      return new String[]{"127.0.0.1","localhost"};   }  
+    public String[] getPingDestinationOptions(){
+        return new String[]{"127.0.0.1","localhost"};   }  
+    
     public void setPingDestination(String pingDestination) {
-      this.pingDestination = pingDestination;
-    } 
+        this.pingDestination = pingDestination;
+    }
+
     public PacketSize getPacketSize() {
-     return packetSize;
+        return packetSize;
     } 
+
     public void setPacketSize(PacketSize packetSize) {
-      this.packetSize = packetSize;
+        this.packetSize = packetSize;
     }
   }
 ~~~~
@@ -1355,22 +1372,27 @@ The code example shows a test with test parameters of type “java.io.File” an
  import junit.framework.SystemTestCase;
  /**
   */
- public class TestAdvancedParametersExample extends SystemTest
-Case {
+ public class TestAdvancedParametersExample extends SystemTestCase {
+   
    private File folder;
    private Date createTime;   
+   
    public void testVerifyFolderCreateTime() throws Exception{
      report.report("Test ping");
    } 
+   
    public File getFolder() {
      return folder;
    } 
+   
    public void setFolder(File folder) {
      this.folder = folder;
    } 
+   
    public Date getCreateTime() {
      return createTime;
    } 
+   
    public void setCreateTime(Date createTime) {
      this.createTime = createTime;
    } 
@@ -1597,11 +1619,11 @@ Note: If the user changes the ping destination IP and refreshes the JRunner, tes
 ###1.10.5 Advanced Test Parameter Customization
 The test author can manipulate the parameters panel dynamically. The dynamic controls include:
 
-•Defining dependencies between parameters. 
+* Defining dependencies between parameters. 
 
-•Changing the parameter descriptions according to their value.
+* Changing the parameter descriptions according to their value.
 
-•Changing tab grouping dynamically.
+* Changing tab grouping dynamically.
 
 These dynamic controls are achieved by implementing the public void handleUIEvent “HashMap<String,Parameter> map,String methodName” method.
 The “handleUIEvent” method is called by the framework whenever the user makes a change to one of the parameters.
@@ -1759,7 +1781,7 @@ For example,
 ~~~~
 **Table 46: Annotations Code Example**
 
-Note: all annotation fields can be written in any order, comma separated.    
+*Note:* all annotation fields can be written in any order, comma separated.    
 
  
 ####1.10.6.1.1 Code Example
