@@ -815,7 +815,7 @@ The code method illustrates the usage of pop-up interactive messages from within
 This method shows how to add a pop up interactive messages to the user interface using the reporter API.
 
 ~~~~ Java
-/**   
+
 public void testInteractiveMessage() throws Exception{
     int res = report.showConfirmDialog("Confirm Dialog","Continue test?",JOptionPane.YES_NO_OPTION,JOptionPane.INFORMATION_MESSAGE);
     report.step("user reply = " + res);
@@ -1201,7 +1201,7 @@ In the example the teardown fixture of T2 has been defined as F1. During the sce
 1. Before execution the T3 fixture will navigate to the F4 fixture by activating the setup method of the F4 fixture.
 
  
-###1.9.7Working with Fixtures in the JRunner
+###1.9.7 Working with Fixtures in the JRunner
 The Fixtures tab in the JRunner shows the fixtures that are defined in the system and their resulting hierarchical structure:
  
 **Figure 71: JRunner Fixture View **
