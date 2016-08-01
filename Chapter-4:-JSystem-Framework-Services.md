@@ -178,28 +178,28 @@ The user can use the cleaner JUnit 4 style in the following manner.
 
 The changes that were made to the code in transition from JUnit 3 to JUnit 4 style are detailed as follows.
 
-•The test case class extends the “SystemTestCase4”, instead of the “SystemTestCase”.
+* The test case class extends the “SystemTestCase4”, instead of the “SystemTestCase”.
 
-•The @Before and @After annotations mark methods that are run during the test set up and tear down respectively. All the @Before methods are called before each test is run and all the @After methods are called when it ends. 
+* The @Before and @After annotations mark methods that are run during the test set up and tear down respectively. All the @Before methods are called before each test is run and all the @After methods are called when it ends. 
 
-•Test method names do not need to start with the word test. The test author can name the test as required, as long as the test is annotated with the @Test annotation.
+* Test method names do not need to start with the word test. The test author can name the test as required, as long as the test is annotated with the @Test annotation.
 
-•Other JUnit 4 annotations:
+* Other JUnit 4 annotations:
 
-a.@BeforeClass – will be executed before the @Before annotation 
+1. @BeforeClass – will be executed before the @Before annotation 
 
-b.@AfterClass -  will be executed after the  @After annotation
+1. @AfterClass -  will be executed after the  @After annotation
 
-c.@Ignore – test will not be executed
+1. @Ignore – test will not be executed
 
 All the old test written in the JUnit 3 style test cases run without any problems. Only tests deriving from “SystemTestCase4” will be treated as JUnit 4 style tests.
 
 ###4.3.2 JUnit 3 support for Test Authoring
 Coding guidelines to write JUnit 3 based tests:
 
-1.Extend the class “junit.framework.SystemTestCase”
+1. Extend the class “junit.framework.SystemTestCase”
 
-2.Follow JUnit coding guidelines and rules.
+1. Follow JUnit coding guidelines and rules.
 
 Later on in this chapter we discuss how to extend Junit class in order to benefit from jsystem services.
 
@@ -211,13 +211,13 @@ Every test setup is comprised of a set of “SystemObjects” also known as driv
 The SUT is the device and or software being tested, as well as they peripheral testing software and hardware that is used to check the DUT. When planning an automation project one of the first steps required is to define the SUT.
 Potential elements that can be included in the SUT include:
 
-•Device and or software being tested. 
+* Device and or software being tested. 
 
-•Workstations or PC’s that are part of the setup to be managed.
+* Workstations or PC’s that are part of the setup to be managed.
 
-•A generator of any kind.
+* A generator of any kind.
 
-•Dynamic configuration.
+* Dynamic configuration.
 
 ###4.4.2 How the SUT Service Works
 The SUT independent service works in the following manner: when the test author writer requires the use of a system object, the state of the system object is loaded from the SUT file using java reflection. 
@@ -318,25 +318,25 @@ The following code example illustrates a simple SUT file.
 ###4.4.3 Behind the Scenes of the SUT Service
 The following steps detail the flow of the SUT independent service operations.
 
-1.The test author uses the “getSystemObject” method of the system service.
+1. The test author uses the “getSystemObject” method of the system service.
 
-2.The system service refers to the properties file called: “system.properties” and searches for the name of the current SUT file.
+1. The system service refers to the properties file called: “system.properties” and searches for the name of the current SUT file.
 
-3.JSystem then loads the SUT file and searches for the entity called “helloWorld”.
+1. JSystem then loads the SUT file and searches for the entity called “helloWorld”.
 
-4.Once the file is found the class entity is found and then the java reflection is applied in order to create a new instance of the system object class.
+1. Once the file is found the class entity is found and then the java reflection is applied in order to create a new instance of the system object class.
 
-5.The next step in the instancing process of the system object is that the framework revises the entries under the system object entry. 
+1. The next step in the instancing process of the system object is that the framework revises the entries under the system object entry. 
 
-6.Each entry prepends the word “set” to the name of the entry and converts the first letter of the entry to a capital letter; this creates a method name the system now searches for this setter method using java introspection, if the method is found it is activated. 
+1. Each entry prepends the word “set” to the name of the entry and converts the first letter of the entry to a capital letter; this creates a method name the system now searches for this setter method using java introspection, if the method is found it is activated. 
 
-7.Once the System Object is initiated and before it is returned from the SUT service, the system object is then entered into an internal map. 
+1. Once the System Object is initiated and before it is returned from the SUT service, the system object is then entered into an internal map. 
 
 ####4.4.3.1.1   In Our Example
 
-8.The SystemObject class of the helloWorld example is “com.aqua.tascourse.MyDevice” after instancing the class, it looks for additional entries.
+1. The SystemObject class of the helloWorld example is “com.aqua.tascourse.MyDevice” after instancing the class, it looks for additional entries.
 
-9.In the “helloWorld” system object entry there are two additional entries to the class entry, the message entry and the filename entry. 
+1. In the “helloWorld” system object entry there are two additional entries to the class entry, the message entry and the filename entry. 
 .The SUT independent service now searches for the “setMessage” setter and setFileName setter.
 .If the “setMessage” and “setFileName” setters are found they are activated with the vales found in the SUT file “Hello TAS Course” and “C:/TAS/Workspace/java/examples/captures.txt”
  
@@ -480,7 +480,7 @@ In the example, the SUT file of the “MyDeviceWithNestedSOArray” system objec
 
 ###4.4.6    Reference Support
 This function enables the user to refer from one element in the SUT file to another element in the SUT file; as a result it avoids unnecessary duplication in the SUT file. 
-Note: This function enables the test author to write less without losing functionality.
+**Note:** This function enables the test author to write less without losing functionality.
  
 ####4.4.6.1 Reference Support SUT Code Example
 The system object is the “MyDeviceWithNestedSO”. In order to work with a reference in the SUT file there is no need to make changes to the code. The only changes required are made in the SUT file.
@@ -801,7 +801,7 @@ The main page of the test report has a link in it “first level” by pressing 
  
 **Figure 67 : Report API HTML Example**
  
-The snapshot shows the “first level” web page. Notice that the “first level” page has a link to “second level”. The user has the flexability to create as many levels as is required.
+The snapshot shows the “first level” web page. Notice that the “first level” page has a link to “second level”. The user has the flexibility to create as many levels as is required.
  
  
 **Figure 68: Report API HTML 2nd Level Example**
@@ -836,11 +836,11 @@ Predefined analyzers provide an easy method to verify system object operations. 
 ###1.7.1 Using Analyzers
 The components that comprise the analysis process are as follows:
 
-1.The system object that performs the operation on the SUT, and defines the received results of the operation on the system object that will be performed by the analysis.
+1. The system object that performs the operation on the SUT, and defines the received results of the operation on the system object that will be performed by the analysis.
 
-2.The test that activates the analyzer on received operation results.
+1. The test that activates the analyzer on received operation results.
 
-3.The analyzer java class that perform the actual analysis.
+1. The analyzer java class that perform the actual analysis.
 
 ####1.7.1.1 Simple Traffic 
 The code example illustrates a simple traffic test that generates traffic and then analysis it. The purpose of this piece of code is to demonstrate how analyzers are used.
@@ -886,9 +886,9 @@ In the two previous sections the user learned about analyzer functionality. Now 
 ####1.7.3.1 Analyzer Implementation Guidelines
 The following Guidelines refer to analysis “() method” implementation:
 
-1.In order to signal the JSystem framework if the analysis has failed or succeeded, the programmer must set the status class member field to a true or false value. False = failure and true = success. 
+1. In order to signal the JSystem framework if the analysis has failed or succeeded, the programmer must set the status class member field to a true or false value. False = failure and true = success. 
 
-2.Implementing the title and message fields. The “title” class member should be set with the summary of the analysis results. The “message” class member is usually used in the case of an analysis failure and is set with the “toString()” of operation results.
+1. Implementing the title and message fields. The “title” class member should be set with the summary of the analysis results. The “message” class member is usually used in the case of an analysis failure and is set with the “toString()” of operation results.
 
 ~~~~ Java
  /**
@@ -934,9 +934,9 @@ public class SimpleTextFinder extends AnalyzerParameterImpl {
 Default usage of the analyze method throws an “AnalyzerException” java class and issues an error report when an error is received.
 There are two options that the programmer can implement in order to prevent JSystem from throwing an exception. They are as follows:
 
-1.Before analysis, activate the method “station.setThrowException(false);”
+1. Before analysis, activate the method “station.setThrowException(false);”
 
-2.In order to see the method documentation use the following analysis method “station.analyze(analyzer,false,false);”
+1. In order to see the method documentation use the following analysis method “station.analyze(analyzer,false,false);”
 
 ~~~~ Java 
 /**
@@ -1157,8 +1157,10 @@ In the test the constructor defines the fail down fixture.
 
 ~~~~ Java
 package com.aqua.services.fixtures;
+
 import jsystem.framework.fixture.RootFixture;
 import junit.framework.SystemTestCase;
+
 public class FixturesDemonstrationTest extends SystemTestCase {
     public FixturesDemonstrationTest(){
         setFixture(ExampleFixture.class);
@@ -1207,11 +1209,11 @@ In order to manually set the current fixture without having to navigate to it, s
 ####1.9.7.3 Associating a Fixture with a Scenario
 In addition to associating a fixture to a test programmatically, the JRunner user can associate a fixture with a scenario:
 The illustrations below demonstrate the steps required to perform the fixture association. 
-1.Select the fixture from the “Test Tree” tab.
+1. Select the fixture from the “Test Tree” tab.
 
 **Figure 72: Associating a Fixture with a Scenario **
 
-2.Press the    “add tests” button in order to add the fixture to the scenario.
+1. Press the “add tests” button in order to add the fixture to the scenario.
  
 **Figure 73: Associating a Fixture with a Scenario 2 **
 
