@@ -1842,9 +1842,9 @@ The following code excerpt is an example of a method in JSystem version 5.1.
 ###1.10.8 @ParameterProperties Annotation 
 The “ParameterProperties” annotation is added before a parameter setter and supports the following fields:
 
-•section – defines the tab that the parameter belongs in the JRunner parameters - panel. String
+* section – defines the tab that the parameter belongs in the JRunner parameters - panel. String
 
-•description – a short description for the parameter, appears in the parameters  - panel
+* description – a short description for the parameter, appears in the parameters  - panel
 
 ####1.10.8.1 @ParameterProperties Annotation Code Example
 Setter code example as it appears in earlier JSystem versions.
