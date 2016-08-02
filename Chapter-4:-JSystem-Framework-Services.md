@@ -121,6 +121,7 @@ public class SimpleWindowsStation extends SystemObjectImpl {
 }
 ~~~~
 
+
 **Figure 55: System Object Code Example**
 
 ##4.3   JSystem Tests
