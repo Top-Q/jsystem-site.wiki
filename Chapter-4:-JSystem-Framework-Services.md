@@ -3,7 +3,8 @@
 ##4.1 JSystem Framework Services Overview
 The JSystem Framework services refer to the set of API software applications provided by the JSystem Automation Platform that enable the user to develop and provide improved and streamlined project automation.
 
- 
+[[images/chapter_4_figure_54.jpg]]
+
 **Figure 54: JSystem Services Illustration**
 The drawing illustrates the JSystem services interaction with the automation layers and the SUT. The framework service layers are the building blocks of the JSystem Automation Platform.
 The following section explains in detail the Framework Services using Java code examples to show how these building blocks are constructed and used.
@@ -540,6 +541,8 @@ Note: It is recommended that the user establishes a reporting convention before 
 ###4.5.1    Reports Architecture 
 
  
+[[images/chapter_4_figure_56.jpg]]
+
 **Figure 56: Service Report Structure**
 As is shown in the diagram the test /System Object is run and sends a report message  to the “Report Listener Manager”, as a result the “Reports Listener Manager” sends the event to the HTML reporter, XML reporter and the Systout Reporter. The user can add additional reporters as required by implementing the reporter java interface and updating the JSystem properties.
 Note: The customizable reporter service enables the programmer to add reporter services to the output of the “Reporter ListenerManager”.
@@ -548,6 +551,7 @@ The reporter is a customizable service where by the programmer can customize a s
 Unlike other reporting systems the JSystem Reporter has the ability to influence the success status of the test. That means that when a fail report message is sent the system will identify the test as a failed test.
 
  
+[[images/chapter_4_figure_57.jpg]]
 **Figure 57: Customized Report Services**
 
 Reference: For more information about customizing the Reporter go to JSystem Automation Platform 
@@ -636,10 +640,15 @@ public void testReporterBasics() throws Exception{
 ####1.6.1.2 Screenshot
 The HTML browser screen shot illustrates the result of the basic code example above.
  
+
+[[images/chapter_4_figure_58.jpg]]
+
 **Figure 58: HTML Basic Code Test Example**
 
 The second layer of the test is accessed by pressing the highlighted “Blue” colored “Title” link as illustrated in the HTML example. The next page illustrated in the screen shot is the second layer of the test example’s output.
 
+
+[[images/chapter_4_figure_59.jpg]]
  
 **Figure 59: HTML Basic Code Level 2 Test Example**
 
@@ -662,6 +671,9 @@ public void testReporterWithErrors() throws Exception{
 ####1.6.2.2JSystem Screen Shot 
 The screen shot illustrates the result of the “Warning” and “Fail” code examples.
  
+
+[[images/chapter_4_figure_60.jpg]]
+
 **Figure 60: Success Status HTML Reporter Example**
  
 ###1.6.3 Logging Exceptions
@@ -680,14 +692,18 @@ public void testReporterWithException() throws Exception{
 **Table 17: Failure with an Exception Code Example**
 
 ####1.6.3.2 JSystem Screen Shot 
- 
+
+
+[[images/chapter_4_figure_61.jpg]]
+
 **Figure 61: Failure with an Exception HTML Example**
 By pressing the “report with exception” link the user accesses the second layer of the report that illustrates the exception.
 
 ####1.6.3.3 HTML Report Screen Shot 
 The snapshot shows the HTML report when drilling down into the exception.
 
- 
+[[images/chapter_4_figure_62.jpg]]
+
 **Figure 62: HTML Exceptions Example**
  
 ###1.6.4 Steps
@@ -713,6 +729,8 @@ The code example demonstrates the use of steps; steps are reflected in two place
 ####1.6.4.2 Steps Screen Shot 
 The screenshot shows the HTML report that is reproduced by the “step” method.
  
+[[images/chapter_4_figure_63.jpg]]
+
 **Figure 63: Steps HTML Browser Example**
  
 ###1.6.5 Links
@@ -735,11 +753,15 @@ The code example demonstrates linking a file in the reporter.
 
 ####1.6.5.2 Add Link Screen Shot
 The screen shot shows the HTML report of the “testReporterAddLinkToAFile” test.
+
+[[images/chapter_4_figure_64.jpg]]
  
 **Figure 64: Links HTML Example**
 
 ####1.6.5.3 Link to File Screen Shot
 The screen shot shows the HTML page that opens after pressing the “Link to file” link.
+
+[[images/chapter_4_figure_65.jpg]]
  
 **Figure 65: Links HTML 2nd Level Example**
  
@@ -767,7 +789,8 @@ This piece of code demonstrates the integration of an HTML visual graph element 
 ####1.6.6.1.2   Graph Screenshot
 The compiled code executes the following HTML graph within the JReporter.
 
- 
+[[images/chapter_4_figure_66.jpg]]
+
 **Figure 66: Graph HTML Report**
  
 ###1.6.7    Levels
@@ -801,12 +824,14 @@ Each level of the report contains a link to the next level, using the leveling c
 The screenshot of the HTML report shows the “testReportWithLeveling” test.
 The main page of the test report has a link in it “first level” by pressing it the user will be directed to the test’s first level page.
 
- 
+[[images/chapter_4_figure_67.jpg]]
+
 **Figure 67 : Report API HTML Example**
  
 The snapshot shows the “first level” web page. Notice that the “first level” page has a link to “second level”. The user has the flexibility to create as many levels as is required.
  
- 
+[[images/chapter_4_figure_68.jpg]]
+
 **Figure 68: Report API HTML 2nd Level Example**
 
 ###1.6.8 Interactive Messages
@@ -828,6 +853,7 @@ public void testInteractiveMessage() throws Exception{
 ###1.6.9 JSystem Snapshot
 The snapshot shows the JRunner when the interactive message is processed.
 
+[[images/chapter_4_figure_69.jpg]]
  
 **Figure 69: Reporter Popup JRunner Example**
  
@@ -1116,6 +1142,8 @@ When automatically associating a test class with a fixture all of the test cases
 ###1.9.5 Fixture Navigation
 This section describes how the system navigates between fixtures. The following illustration shows the process flow and structure of the fixture tree.
 
+[[images/chapter_4_figure_70.jpg]]
+
 **Figure 70: Fixture Hierarchy Structure**
 
 ####1.9.5.1 Test and Fixture Association
@@ -1203,6 +1231,8 @@ In the example the teardown fixture of T2 has been defined as F1. During the sce
  
 ###1.9.7 Working with Fixtures in the JRunner
 The Fixtures tab in the JRunner shows the fixtures that are defined in the system and their resulting hierarchical structure:
+
+[[images/chapter_4_figure_71.jpg]]
  
 **Figure 71: JRunner Fixture View **
 During the execution of a scenario, the JRunner graphically navigates down the fixtures tree inside the fixtures tab. The current fixture is highlighted in blue. 
@@ -1219,9 +1249,13 @@ In addition to associating a fixture to a test programmatically, the JRunner use
 The illustrations below demonstrate the steps required to perform the fixture association. 
 1. Select the fixture from the “Test Tree” tab.
 
+[[images/chapter_4_figure_72.jpg]]
+
 **Figure 72: Associating a Fixture with a Scenario **
 
 1. Press the “add tests” button in order to add the fixture to the scenario.
+
+[[images/chapter_4_figure_73.jpg]]
  
 **Figure 73: Associating a Fixture with a Scenario 2 **
 
@@ -1278,6 +1312,7 @@ The test parameters are “test class members”; these test class members conta
 ####1.10.1.2    JSystem JRunner GUI Representation
 The “Defining Test Parameters” code example, as it appears in the JSystem JRunner.
 
+[[images/chapter_4_figure_74.jpg]]
  
 **Figure 74: Defining Test Parameters HTML Example **
 
@@ -1354,6 +1389,7 @@ public String[] getParamNameOptions(){..} were ParamName is the name of the para
 ####1.10.2.4 JSystem JRunner GUI Representation
 The “PingDestination” parameters value is visualized as a drop down list. The list values that are returned by the method are “getPingDestinationOptions()”.
 
+[[images/chapter_4_figure_75.jpg]]
  
 **Figure 75: Test Parameter Types HTML Example **
 
@@ -1404,18 +1440,25 @@ The code example shows a test with test parameters of type “java.io.File” an
 ####1.10.2.6.1  JSystem JRunner GUI Representation
 When editing File parameter values a button appears on the right of the value list called the “Parameter File Browser” button.
 
+[[images/chapter_4_figure_76.jpg]]
  
 **Figure 76: Supported Objects HTML Example **
 
 By pressing the value “Parameter File Browser” in the “Test Info” tab a file browser is opened.
 
+[[images/chapter_4_figure_77.jpg]]
+
 **Figure 77: Supported Objects HTML Select File Option **
  
 When editing “CreateTime” parameter values the “Parameter File Browser” button appears on the right of the value list.
 
+[[images/chapter_4_figure_78.jpg]]
+
 **Figure 78: Create Time HTML Example **
 
 In order to open the “Date Editor”, press the “Parameter File Browser” button.
+
+[[images/chapter_4_figure_79.jpg]]
 
 **Figure 79: Sample Date Editor Window **
  
@@ -1466,6 +1509,7 @@ The code below shows a test in which test parameters are grouped into two tabs �
 
 ###1.10.3.2 JSystem JRunner GUI Representation
 
+[[images/chapter_4_figure_80.jpg]]
  
 **Figure 80: Grouping Parameters in Tabs HTML Example** 
 
@@ -1551,10 +1595,13 @@ A typical test class includes a series of test methods; each method uses a subse
 ####1.10.4.3 JRunner Filtering and Ordering Example
 Under the “General” tab, the two items in the “Name” column that appear are the, “Ping Destination” and “Packet Size” string items that were “included” in the previous code example.
 
+[[images/chapter_4_figure_81.jpg]]
  
 **Figure 81: Filtering and Ordering HTML Example** 
 Note: The parameter folder does not appear in the test parameters list.
 ####1.10.4.4    Compare Folder Test in JRunner
+
+[[images/chapter_4_figure_82.jpg]]
  
 **Figure 82: Compare Folder Test in JRunner** 
 Note:  In the above screen shot, only the “parameter” folder appears in the list of test parameters.
@@ -1604,6 +1651,8 @@ In certain cases there is a requirement for the scenario to be more descriptive.
  }
 ~~~~
 
+[[images/chapter_4_figure_83.jpg]]
+
 **Figure 83: Test Properties Annotation Code Example**
 
 
@@ -1611,6 +1660,7 @@ In certain cases there is a requirement for the scenario to be more descriptive.
 ####1.10.4.6     JRunner GUI Representation
 The scenario panel on the left shows the scenario tree, the test does not appear with its “class name” and “method name”, the description of the test appears as written by the test author.
 
+[[images/chapter_4_figure_84.jpg]]
  
 **Figure 84: Scenario Tree in the JRunner **
 Note: If the user changes the ping destination IP and refreshes the JRunner, test description in the scenario will also refresh itself.
@@ -2027,6 +2077,7 @@ The values of all built-in summary properties can be overridden by the programme
 ###4.11.3 Summary Properties in the HTML Reporter
 All summary properties are added to the main page of the HTML JReport.
 
+[[images/chapter_4_figure_85.jpg]]
  
 **Figure 85: Summary Properties in the HTML Reporter **
 ####4.11.3.1    Summary Properties in the Publishing Process
