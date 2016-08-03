@@ -220,3 +220,146 @@ The Step sub-tab shows the current test step selections reported during test exe
 **Steps** –The steps that the test printed during the test run (from the test code).
 
 ####Properties Sub-Tab
+The properties sub-tab shows the keys and values of the properties gathered during test executions. These properties used for creating customized reports in the JReporter application and are used for performance analysis. Key values can also be removed before publishing reports. 
+**Warning: Keys and Values cannot contain &, # or % symbols, if these symbols are present the user will receive a “Warning Message”.**
+
+[[images/jsystem GUI_27.JPG]]
+
+**Figure 19: Publisher Sub-Tab Properties**
+
+**Properties **–Keys and values that are gathered during the test run.
+
+    Reference: For more information about the Custom Report Builder and about how to write tests refer toError! Reference source not found., on page Error! Bookmark not defined..
+
+###Publisher Tab Run Properties Window
+The Run Properties window opens after the “**Publish XML Results**” button is pressed, enabling the user to enter the run properties description details.
+
+[[images/jsystem GUI_28.JPG]]
+
+**Figure 20: Publisher Tab Run Properties Window**
+
+####Run Properties Input Fields
+**Description** – User input that describes the general execution description of the current run.
+**SUT Name** – The SUT xml file that is used in the current run of the test.
+**Version** – Editable text used to define the version of the tested product. 
+**Build** – Editable text used to define the Build number of the tested product. 
+**Station** – Local station IP address. 
+**Start Time** – The start time and date of the first test in the current run. 
+**Run Test** – Number of tests that have been executed. 
+**Fail Test** – The number of failed tests in the run.
+
+###Database Properties Window
+By pressing the “**Change Database Properties**” button the “**Database Properties**” window opens, the user can now configure, update or change input configuration data that is required to configure the MySQl or Oracle database server, and select and configure the “**Database Driver**”.
+
+[[images/jsystem GUI_29.JPG]]
+
+**Figure 21: Publisher Tab Change Database Properties Window**
+
+The database properties are entered with the first database publish execution, the input data can be modified a future publish runs if required.
+
+####Database Properties Input Fields
+**Database Type** –The user selects the type of database to be used for storing statistics (MySQl/Oracle).
+**Database Driver** –The java database connectivity (JDBC) driver used for the database type.
+**Database Host** – The address of the computer hosting the database is (localhost/10.0.0.2x).
+**Database Name** –The MySQl Schema folder where the database tables resides. 
+**Database User Name** –The user name for the database.
+**Browser Port** –This is the port that the tomcat is installed on. 
+**Database Password** – The database password is configured by thesystem administrator.
+**Database Server URI** – The address of the computer that hosts the tomcat server application is (localhost/10.0.0.12x).
+
+##JSystem Properties Dialog
+The JSystem Properties dialog is a descriptive and easy to use UI that helps the user to easily alter the **JSystem.properties** file.
+The JRunner exposes behavioral and customizable configuration functionality via the JSystem Properties Dialog.
+
+[[images/jsystem GUI_30.JPG]]
+
+**Figure 22: JSystem Properties Windows**
+
+####JSystem Properties Dialog Tabs
+
+* **Test Execution** –This tab provides user the ability to enable or disable the notification engine, control java parameters and locate jar file directories.
+* **JRunner** – This tab provides user functionality for setting XML files, SUT file details, scenario editor settings, conserving computer resources settings and setting the Product customer tag information. 
+* **Log** –This tab provides theuser settings for the JSystem reporter properties and logger settings.
+* **Mail **–This tab provides the user with the ability to set the publish event mail properties.
+* **Agent** –This tab provides the user with the ability to set and alter the Distributed execution during the test execution and the plug-in properties.
+* **Advanced** –This tab provides the user with advanced settings related to Threads, package inclusion/exclusion, disabling the loader, disabling the scenario search function, timeout settings, metadata preset information and settings.
+
+##JSystems Export Project Wizard
+The JSystem export wizard is used to configure the exportable zip file that contains selected project data.
+
+###Step 1
+**Step1** of the export wizard is used for backing up the running environment or moving and or copying it to another workspace or station.
+
+[[images/jsystem GUI_31.JPG]]
+
+**Figure 23: JSystems Export Project Wizard**
+
+The Export Wizard contains three simple steps that require the use to enter location paths and select check box items that affect the content of the export zip file.
+
+###Export Wizard Steps 2 and 3
+**Step 2** of the Export wizard, containing the configuration items and path location input fields.
+
+[[images/jsystem GUI_32.JPG]]
+
+**Figure 24: JSystems Export Project Wizard 2**
+
+####Export Wizard Input Fields
+
+[[images/jsystem GUI_33.JPG]]
+
+**Table 8: Export Wizard Input Fields**
+
+**Step 3** offers the user the option of either completing the wizard or returning to change one or more of the configuration settings previously configured.
+
+[[images/jsystem GUI_34.JPG]]
+
+**Figure 25: JSystems Export Project Wizard 3**
+
+##Edit SUT Fields Control Window
+The Edit SUT Fields window opens after pressing the Edit SUT button enabling the user to edit the system under file (SUT).
+
+[[images/jsystem GUI_35.JPG]]
+
+**Figure 26: Edit SUT Fields Window Example**
+
+The screen shot represents an example of a formatted SUT file, as this window is a result of customization by the user requiring user input data.
+
+###Editing and Customizing the System Under Test (SUT)
+The JSystem Automation Framework supports the ability to customize the user SUT file according to the user requirements for each project. This is achieved by enabling the service administrator with the ability to easily customize the “**Edit SUT Fields**” tabs window by performing the following simple steps.
+
+####Step 1: Notepad
+By default, the SUT xml file is opened in the note pad application and all fields are visible. In order to edit and affect change to the “**Edit SUT Fields**” window the user must perform the following operations: 
+
+The system administrator performs the customization of the DUT file of the JRunner. In order to edit the tags in the SUT file the administrator must enable the tags by adding **edit = “enable”** inside each individual tag.
+
+####Step 2: Compile
+In order to compile the newly written tag the administrator must “**save**” the “**Notepad**” file in order to save the changes.
+
+####Step 3: View Tab Window
+In order to view the resulting changes made in the “**Edit SUT Fields**” window the user simply opens it from the JRunner application by pressing the “**Edit SUT**” button. 
+
+Note: There is no revert function on SUT file where the customized changes were made to the file.  In order to revert to the default setting of the SUT file, the user must open the folder that contains the user defined xml file or files and delete them manually. Repeat the process until the desired results are achieved. Note: The user can replace the default Notepad with Notepad ++ enabling the programmer to copy java code with ease.
+
+##Jar List Window
+The Jar List window shows all of the Jar “**packets**” that are present in the JRunner environment, the JRunner Library “**lib**” and third party folders.
+
+Note: Each Jar packet has a path and version number.
+
+[[images/jsystem GUI_36.JPG]]
+
+**Figure 27: Jar List Window**
+
+###JRunner Environment Jar List Names
+**Jar Name** –The name of the Jar file.
+**Jar Path** –The address path of the Jar file.
+**Jar Version** – Release date of the Jar file.
+
+##HTML Reporter
+The HTML report (log) file is a detailed report of a run set of tests. The HTML report is created during the tests that are run and shows the details or each test.
+
+###Tracking Errors
+By utilizing the reporter the user can see all of the messages printed during tests that are run and the errors that occurred. The errors appear in red, and the warnings appear in orange. The reporter also has a summary report function that shows the entire pass, fail and warning report that occurred.
+
+[[images/jsystem GUI_37.JPG]]
+
+**Figure 28: HTML Reporter**
