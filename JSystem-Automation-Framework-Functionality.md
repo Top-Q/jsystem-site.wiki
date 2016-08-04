@@ -8,9 +8,9 @@ Once the developer has written a test or tests in java using the Eclipse develop
 
 The JRunner work environment is divided into two main modules, the scenario studio where the scenarios are built and configured and the scenario runner, where configured test scenarios are run, analyzed and published.
 
-The scenario editor is divided into five tabs, the most important of which is the "**Tree Tab**" that display the list of tests as they were written in java code adhering to the java hierarchical layout convention. These tests are dived into classes and function methods that appear with check boxes alongside them. To create a new scenario the user simply checks the required method or methods, clicks on the **IMAGE** "**Add to Test Scenario**" button and the methods are added to the scenario runner pane.
+The scenario editor is divided into five tabs, the most important of which is the "**Tree Tab**" that display the list of tests as they were written in java code adhering to the java hierarchical layout convention. These tests are dived into classes and function methods that appear with check boxes alongside them. To create a new scenario the user simply checks the required method or methods, clicks on the [[images/JSystemAutomationFrameworkFunctionality/img6.png]] "**Add to Test Scenario**" button and the methods are added to the scenario runner pane.
 
-The user can now run the test scenario by pressing the **IMAGE** "**play button**", JSystem then signals the SUT and performs the test method functions that have been imported into the scenario runner from the scenario editor.
+The user can now run the test scenario by pressing the [[images/JSystemAutomationFrameworkFunctionality/img0.png]] "**play button**", JSystem then signals the SUT and performs the test method functions that have been imported into the scenario runner from the scenario editor.
 
 ## 1.2 Scenario Studio
 
@@ -23,11 +23,11 @@ The following table lists the operations for managing the scenarios repository.
 
 | Name | Description | Button |
 | --- | --- | --- |
-| New Scenario | Creates a new scenario. | **IMAGE** | 
-| Copy Scenario | Saves a scenario using a different name. | **IMAGE** |
-| Save and Load Failed Sequence | Enables the user to create a scenario from all the tests that failed or were not activated in the last execution. | **IMAGE** |
-| Select Scenario | Selects a scenario to edit and or execute. | **IMAGE** |
-| Clear/Delete Scenario | Deletes current scenario and selects the "default" scenario. |  **IMAGE**  |
+| New Scenario | Creates a new scenario. | [[images/JSystemAutomationFrameworkFunctionality/img1.png]] | 
+| Copy Scenario | Saves a scenario using a different name. | [[images/JSystemAutomationFrameworkFunctionality/img2.png]] |
+| Save and Load Failed Sequence | Enables the user to create a scenario from all the tests that failed or were not activated in the last execution. | [[images/JSystemAutomationFrameworkFunctionality/img3.png]] |
+| Select Scenario | Selects a scenario to edit and or execute. | [[images/JSystemAutomationFrameworkFunctionality/img4.png]] |
+| Clear/Delete Scenario | Deletes current scenario and selects the "default" scenario. |  [[images/JSystemAutomationFrameworkFunctionality/img5.png]]  |
 
 Table 1: Scenario Repository Operations
 
@@ -37,14 +37,14 @@ The following table lists the operations for editing a scenario.
 
 | Name | Description | Button |
 | --- | --- | --- |
-| Add item | Adds a test/scenario/fixture to the currently active scenario. |  **IMAGE** |
-| Move Up Item | Moves test up in scenario order. | **IMAGE** |
-| Move Down Item | Moves test down in scenario order. | **IMAGE** |
-| Remove Item from Scenario | Deletes test/fixture/sub scenario from scenario. | **IMAGE** |
-| Edit with spreadsheet editor | Used to convert the scenario into an excel spread sheet format and then edit it and then save it automatically returning to the JSystem interface. | **IMAGE** |
-| Add Change SUT Event | This button enables the user to add and change the SUT event during the test run, changing the SUT file. | **IMAGE** |
-| Add Publish Results Event | Adds an event that automatically publishes the test results to date, after the test cycle reaches it in the already running scenario. | **IMAGE** |
-| View Test Code | Opens test java code in an HTML browser. | **IMAGE** |
+| Add item | Adds a test/scenario/fixture to the currently active scenario. |  [[images/JSystemAutomationFrameworkFunctionality/img6.png]] |
+| Move Up Item | Moves test up in scenario order. | [[images/JSystemAutomationFrameworkFunctionality/img7.png]] |
+| Move Down Item | Moves test down in scenario order. | [[images/JSystemAutomationFrameworkFunctionality/img8.png]] |
+| Remove Item from Scenario | Deletes test/fixture/sub scenario from scenario. | [[images/JSystemAutomationFrameworkFunctionality/img9.png]] |
+| Edit with spreadsheet editor | Used to convert the scenario into an excel spread sheet format and then edit it and then save it automatically returning to the JSystem interface. | [[images/JSystemAutomationFrameworkFunctionality/img10.png]] |
+| Add Change SUT Event | This button enables the user to add and change the SUT event during the test run, changing the SUT file. | [[images/JSystemAutomationFrameworkFunctionality/img11.png]] |
+| Add Publish Results Event | Adds an event that automatically publishes the test results to date, after the test cycle reaches it in the already running scenario. | [[images/JSystemAutomationFrameworkFunctionality/img12.png]] |
+| View Test Code | Opens test java code in an HTML browser. | [[images/JSystemAutomationFrameworkFunctionality/img13.png]] |
 
 Table 2: Editing Scenario Operations
 
@@ -58,7 +58,7 @@ The "**Test Info**" tab has three parts:
 2. Associated fixture and fail to fixture.
 3. Execution time of last test activation.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img14.jpeg]]
 
 Figure 1: Viewing and Editing Parameters
 
@@ -71,7 +71,7 @@ Test documentation, which contains two sub-tabs:
 
 The snapshot shows the "**Test Info**" tab with the text documentation area.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img15.jpeg]]
 
 Figure 2: Test Info Tab
 
@@ -82,7 +82,7 @@ Figure 2: Test Info Tab
 
 The snapshot shows the "**Test Info**" tab with the text parameters.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img16.jpeg]]
 
 Figure 3: Test Info Tab General
 
@@ -103,7 +103,7 @@ In order to change the value of a parameter in several tests that belong to the 
 
 Set the value of the parameter that requires changing, and press on the "**Apply for Scenario**" button.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img17.jpeg]]
 
 Figure 4: Changing Test Parameters
 
@@ -111,7 +111,7 @@ The snapshot shows the tests parameters area when a scenario is selected. Note t
 
 There is a possibility that the operation will affect several tests, because of this a dialog opens and asks for user approval for the operation in order to commence.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img18.jpeg]]
 
 Figure 5: Applying Scenario Settings
 
@@ -129,7 +129,7 @@ Parameters values can refer to:
 
 The parameter types that can be referenced are: Strings, File, Date, Integer, Long, Float, Double. Value parameter types such as: enum, or boolean cannot have reference in them.
 
-The general syntax for reference is: **${&lt;Type&gt;:&lt;reference&gt;}**
+The general syntax for reference is: **${\<Type\>:\<reference\>}**
 
 #### 1.2.4.1 Working with Parameter Values - Reference Example
 
@@ -140,13 +140,13 @@ In order to work with parameters values references, perform the following:
 3. Open the parameters panel of the test.
 4. Add a reference.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img19.jpeg]]
 
 Figure 6: Adding a Reference
 
 5. Zoom in:
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img20.png]]
 
 Figure 7: JSystem General Values
 
@@ -236,7 +236,7 @@ The following example demonstrates a scenario that validates the device version.
 1. **machineIP** – IP address of the machine which version should be validated.
 1. **fileToCheck** – The file on the remote machine which holds machine version.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img21.jpeg]]
 
 Figure 8: validateVersion scenario
 
@@ -245,7 +245,7 @@ The "**validateVersion**" scenario comprises of two tests, when the user selects
 1.
 1.Create another scenario – "**validateSetup**" that uses the "**validateVersion**" scenario in order to validate the version of two machines in the SUT.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img22.jpeg]]
 
 Figure 9: validateSetup scenario,
 
@@ -254,7 +254,7 @@ The displayed scenario uses the "validateVersion" scenario. By selecting the "Te
 1. In the example, set the "**machineIP**" of one instance to 10.0.0.1 and the second "**machineIP**" instance to 10.0.0.2.
 1.After setting the scenario parameter value apply the operation by pressing on the "**Apply for Scenario**" button.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img23.jpeg]]
 
 Figure 10: Applying for Scenario
 
@@ -269,14 +269,14 @@ Once the scenario parameters have been set they must be defined by performing th
 3. Now select the test in order to apply the scenario parameter on it, and add the scenario parameter in the test parameter value in the format **${scenario:ParamName}.**
 
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img24.jpeg]]
 
 Figure 11: Defining Parameters
 
 1. Zoom in.
 
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img25.jpeg]]
 
 Figure 12: Setting Values
 
@@ -289,20 +289,20 @@ The behavioral characteristics of nesting several scenarios are as follows:
 1. Take the "**validateSetup**" scenario and add it to a scenario called "**setupMaster**"
 
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img26.jpeg]]
 
 Figure 13: Nested Scenario Parameters
 
 1. When selecting one of the instances of the "**validateVersion**" scenario the user can see that the values that were given to the parameters in the "**validateSetup**" scenarios are kept.
 
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img27.jpeg]]
 
 Figure 14: Validate Setup
 
 3.Zoom in:
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img28.jpeg]]
 
 Figure 15: Scenario Parameters
 
@@ -324,7 +324,7 @@ Now, select one of the parent scenarios, for example, "**setupMaster**" right cl
 A checkbox has been added to the parameters panel called "**Show Reference Recursively**". If it is not checked, only root tests scenario parameters will be shown. When checked, all Recursive sub tests parameters will be displayed.
 When working with recursive checked, and applying a change to Scenario Parameters, all sub scenarios will be changed. This does not apply to regular parameters.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img29.jpeg]]
 
 Figure 16: Show Reference
 
@@ -338,7 +338,7 @@ There are three kinds of flow control types the test operator can implement into
 
 In order to activate the flow control check the "**Flow Control Toolbar**" item in the "**View Menu**"**"Toolbars**">"**Flow Control Toolbar**" as it appears in the illustration.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img30.jpeg]]
 
 Figure 17: Flow Control Menu
 
@@ -394,7 +394,7 @@ The "**for**" flow control - creates a test loop above the test layer, according
 
 The example shows a basic scenario with a "**for**" loop, and a test inside it.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img31.jpeg]]
 
 Figure 18: Creating Flow Controls
 
@@ -419,7 +419,7 @@ The "**if**" flow control - creates a conditional statement that changes the exe
 
 For example, a scenario containing an "**if**" branch, one "**else if**", and the "**else**" branch appears a follows.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img32.jpeg]]
 
 Figure 19: Adding an "If" Flow Control
 
@@ -438,13 +438,13 @@ Additional "**case**" branches can be added to a "**switch**" branch. Each "**sw
 
 The example illustrates the adding of a "**switch**" control to a scenario.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img33.jpeg]]
 
 Figure 20: Adding a Switch Flow Control
 
 ## 1.3 Working with Fixtures
 
-Fixtures can be assigned to a test programmatically or by assigning a fixture to a scenario. In order to assign a fixture to a scenario, select the fixture in the "**Test Tree"** and press on the **IMAGE** "**Add test to scenario**" button. When assigning a fixture to a scenario, the fixture is automatically assigned to all the tests in the scenario.
+Fixtures can be assigned to a test programmatically or by assigning a fixture to a scenario. In order to assign a fixture to a scenario, select the fixture in the "**Test Tree"** and press on the [[images/JSystemAutomationFrameworkFunctionality/img6.png]] "**Add test to scenario**" button. When assigning a fixture to a scenario, the fixture is automatically assigned to all the tests in the scenario.
 
 **Note: Assigning a fixture to a test by assigning it to a scenario overrides programmatic assignment. Only one fixture can be assigned to a scenario. Unlike tests, fixtures do not support parameterization.**
 
@@ -472,7 +472,7 @@ Before running a scenario in a new environment, the SUT file for the specific en
 
 The list menu of all the SUT files that were written by the authors of the automation project can be seen in the SUT drop down list. In order to change SUT files, select the new SUT file from the drop down list.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img34.jpeg]]
 
 Figure 21: Changing SUT File Settings
 
@@ -480,13 +480,13 @@ Figure 21: Changing SUT File Settings
 
 To edit the SUT file, press on the "**Edit Sut**" button.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img35.jpeg]]
 
 Figure 22: Editing SUT Files
 
 When pressing on the button the default editor opens.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img36.jpeg]]
 
 Figure 23: Default Editor
 
@@ -508,7 +508,7 @@ In order to view an example of a custom SUT editor, go to the tabbed SUT editor:
 
 The tabbed SUT editor is a customizable editor, in which the programmer can control the properties that are exposed to the JRunner user.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img37.jpeg]]
 
 Figure 24: Tabbed SUT Editor
 
@@ -527,13 +527,13 @@ When working with the System Object browser it is assumed that system objects th
 1. Press on the "**System Object Browser**" button.
 
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img38.jpeg]]
 **Figure**  **25**** : System Object Browser**
 
 
 2.The system object browser dialog will open with a list of all the system objects which are defined in the current SUT.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img39.jpeg]]
 
 **Figure**  **26**** : System Object Browser Selection**
 
@@ -543,14 +543,14 @@ Once the system object is selected, the JRunner starts the introspection process
 
 During the process a progress dialog appears.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img40.jpeg]]
 
 Figure 27: SUT Progress Bar
 
 
 4. Once the process is complete, a new "**autogen**" package appears, under it, are sub packages with system object name.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img41.jpeg]]
 
 Figure 28: New Package Autogen
 
@@ -580,7 +580,7 @@ The following section contains a list of scenario execution operations with a sh
 
 In order to run a scenario, press on the run button, or activate the play menu item (Execution ? Run).
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img42.jpeg]]
 
 Figure 29: Scenario Run Button
 
@@ -591,7 +591,7 @@ When run is activated, a new JVM for scenario is spawned from JRunner JVM. The n
 In order to stop scenario execution, press on the stop button, or activate the stop menu item (Execution ? Stop).
 
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img43.jpeg]]
 
 Figure 30: Scenario Stop Button
 
@@ -604,7 +604,7 @@ When the stop operation is activated the remote JVM that executes the scenario i
 In order to pause the scenario execution, press on the pause button, or activate the pause menu item (Execution ? Pause).
 
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img44.jpeg]]
 
 Figure 31: Scenario Pause Button
 
@@ -618,13 +618,13 @@ When the run button is pressed again, the remote test JVM receives the run signa
 
 In order to signal the JRunner to freeze the execution on test failure, check the "**Freeze on fail**" check box:
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img45.jpeg]]
 
 Figure 32: Freeze on Fail
 
 When a test fails a dialog opens and the JRunner waits for user input to continue execution.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img46.jpeg]]
 
 Figure 33: Freeze Exception Dialog
 
@@ -634,13 +634,13 @@ The JRunner module in JSystem, allows the user to track fixture navigation durin
 
 In order to track fixture navigation during scenario execution, select the fixtures tab.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img47.jpeg]]
 
 Figure 34: Fixture Services
 
 The Fixtures tab in the JRunner displays the fixtures that are defined in the system and their resulting hierarchical structure.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img49.jpeg]]
 
 Figure 35: JRunner Fixture View
 
@@ -648,13 +648,13 @@ During the execution of a scenario, the JRunner graphically navigates down the f
 
 #### 1.5.2.1 Manual Navigation to a Fixture
 
-In order to manually navigate to a fixture press the **IMAGE** "**Go to**" button.
+In order to manually navigate to a fixture press the [[images/JSystemAutomationFrameworkFunctionality/img.png]] "**Go to**" button.
 
-To navigate through "**failTearDown**" methods, press the **IMAGE** "**Fail to**" method as appears in the JRunner image.
+To navigate through "**failTearDown**" methods, press the [[images/JSystemAutomationFrameworkFunctionality/img.png]] "**Fail to**" method as appears in the JRunner image.
 
 #### 1.5.2.2 Setting the Current Fixture without Navigation
 
-In order to manually set the current fixture without having to navigate to it, select the fixture and press the **IMAGE** "**set current**" button.
+In order to manually set the current fixture without having to navigate to it, select the fixture and press the [[images/JSystemAutomationFrameworkFunctionality/img.png]] "**set current**" button.
 
 ### 1.5.3 Analyzing an Execution with the JRunner Log
 
@@ -665,7 +665,7 @@ During scenario execution, report events are sent to the JRunner by the reporter
 
 In order to view the execution progress, select the "**Reporter**" tab.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img50.jpeg]]
 
 Figure 36: Reporter Tab Progress
 
@@ -680,13 +680,13 @@ The JReporter table shows the following information:
 
 In order to see the full execution log press on the "**Log**" button or go to View?Log
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img51.jpeg]]
 
 Figure 37: JRunner Log
 
 The default browser is opened in the HTML JReporter default.html page.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img52.jpeg]]
 
 Figure 38: JSystem Summary Report
 
@@ -704,7 +704,7 @@ The log pages can be found under "**runner path**** -> ****log**** -> ****curren
 
 When selecting a test from the list, the test log is shown on the right hand side of the HTML browser.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img53.jpeg]]
 
 Figure 39: JSystem Reporter Drill Down
 
@@ -729,7 +729,7 @@ In order to see the list of "**library jars**" that the JRunner uses, their orde
 
 In order to open the "**JAR List**" dialog select from the tools menu: Tools->Show Jars List.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img54.jpeg]]
 
 Figure 40: JAR List
 
@@ -739,20 +739,20 @@ The dialog shows a table of all the jars that JRunner uses in the class patch. B
 
 In order to find a specific jar in the jars list, enter the "**jar name**" (or part of the name) in the find jar text input field and then press on the "**Find Jars**" button.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img55.jpeg]]
 
 Figure 41: Finding JAR
 
 **Note: Matching jars are moved to the top of the list and marked in bold.**
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img56.jpeg]]
 
 Figure 42: Matching JAR's
 
 Another method can be used in order to find jars in the list, by sorting the list.
 In order to sort the list, press on the "**Sort Jars**" button. To the right of the button the jars order results can be viewed in the text field.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img57.jpeg]]
 
 Figure 43: Sorting JAR Lists
 
@@ -760,7 +760,7 @@ Figure 43: Sorting JAR Lists
 
 The JSystem "**Properties Dialog**" enables the user to configure the JSystem JRunner preferences.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img58.jpeg]]
 
  Figure 44: JSystem Properties Dialog
 
@@ -781,21 +781,21 @@ In order to open the JSystem properties dialog from the JRunner, go to Tools -->
 - **List box** - Enable the user to choose the desired value from a list of options.
 
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img59.jpeg]]
 
  Figure 45: Properties Dialog Runner Tab
 
 - **Text field** - To allow the user to type in the desired value
 
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img60.jpeg]]
 
  Figure 46: Properties Dialog, Setting the Parameters
 
 - **File Chooser** – In order to allow the user to browse and select files or directories.
 
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img61.jpeg]]
 
  Figure 47: Properties Dialog - Selecting a File
 
@@ -840,13 +840,13 @@ This section describes JRunner operations that are common to the JRunner module 
 In order to change the automation project that appears in the JRunner, select the "**Switch Project**" option from the "**File**" menu.
 
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img62.jpeg]]
 
 Figure 48: Switching Projects
 
 Once the selection has been made, the "**Select tests classes directory**" dialogue opens, browse to the classes folder of the automation project that you require and select it.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img63.jpeg]]
 
 Figure 49: Selecting Test Class Directory
 
@@ -854,9 +854,9 @@ Figure 49: Selecting Test Class Directory
 
 #### 1.6.1.1 Refresh
 
-After making code changes or configuration changes (by altering the jsystem.properties file), new compiled code and or configuration have to be reloaded into the JRunner. In order to reload configurations and or code press on the   **IMAGE** "**Refresh**" button.
+After making code changes or configuration changes (by altering the jsystem.properties file), new compiled code and or configuration have to be reloaded into the JRunner. In order to reload configurations and or code press on the   [[images/JSystemAutomationFrameworkFunctionality/img.png]] "**Refresh**" button.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img64.jpeg]]
 
 Figure 50: Refreshing a Project
 
@@ -864,21 +864,21 @@ Figure 50: Refreshing a Project
 
 The purpose of the export wizard is to allow the user to pack and compress the automation environment after it is debugged and tested, now deploy the packed environment on a clean machine.
 
-In order to export the automation environment select the "**Export Project**" option from the "**File**" menu, or press on the **IMAGE** "**Export Project**" tool bar button.
+In order to export the automation environment select the "**Export Project**" option from the "**File**" menu, or press on the [[images/JSystemAutomationFrameworkFunctionality/img65.png]] "**Export Project**" tool bar button.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img66.jpeg]]
 
 Figure 51: JSystem Report Wizard
 
 Pressing on the Export Project button initiates a wizard. Now press the "**next**" button in order to configure the export information.
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img67.png]]
 
 Figure 52: First Export Wizard Window
 
 #### 1.6.2.1 Export Configuration
 
- **IMAGE**
+ [[images/JSystemAutomationFrameworkFunctionality/img68.jpeg]]
 
 Figure 53: Export Configuration Wizard
 
