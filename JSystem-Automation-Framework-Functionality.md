@@ -29,8 +29,6 @@ The following table lists the operations for managing the scenarios repository.
 | Select Scenario | Selects a scenario to edit and or execute. | [[images/JSystemAutomationFrameworkFunctionality/img4.png]] |
 | Clear/Delete Scenario | Deletes current scenario and selects the "default" scenario. |  [[images/JSystemAutomationFrameworkFunctionality/img5.png]]  |
 
-Table 1: Scenario Repository Operations
-
 ### Editing a Scenario
 
 The following table lists the operations for editing a scenario.
@@ -46,8 +44,6 @@ The following table lists the operations for editing a scenario.
 | Add Publish Results Event | Adds an event that automatically publishes the test results to date, after the test cycle reaches it in the already running scenario. | [[images/JSystemAutomationFrameworkFunctionality/img12.png]] |
 | View Test Code | Opens test java code in an HTML browser. | [[images/JSystemAutomationFrameworkFunctionality/img13.png]] |
 
-Table 2: Editing Scenario Operations
-
 ### Viewing and Editing Test Parameters
 
 In order to edit and or view test parameter values in a scenario, either "**double click**" on a selected test in the scenario tree or just select the test and then select the "**Test Info**" tab.
@@ -58,9 +54,7 @@ The "**Test Info**" tab has three parts:
 2. Associated fixture and fail to fixture.
 3. Execution time of last test activation.
 
- [[images/JSystemAutomationFrameworkFunctionality/img14.jpeg]]
-
-Figure 1: Viewing and Editing Parameters
+[[images/JSystemAutomationFrameworkFunctionality/img14.jpeg]]
 
 The snapshot above shows the "**Test Info**" tab with the general information section marked with red.
 
@@ -73,8 +67,6 @@ The snapshot shows the "**Test Info**" tab with the text documentation area.
 
  [[images/JSystemAutomationFrameworkFunctionality/img15.jpeg]]
 
-Figure 2: Test Info Tab
-
 **Test Parameters** - Exposing test parameters in the "**Test Info**" tab is performed by the java programmer that authors the test.
 
 
@@ -82,9 +74,7 @@ Figure 2: Test Info Tab
 
 The snapshot shows the "**Test Info**" tab with the text parameters.
 
- [[images/JSystemAutomationFrameworkFunctionality/img16.jpeg]]
-
-Figure 3: Test Info Tab General
+[[images/JSystemAutomationFrameworkFunctionality/img16.jpeg]]
 
 #### Sorting Parameters
 
@@ -105,15 +95,11 @@ Set the value of the parameter that requires changing, and press on the "**Apply
 
  [[images/JSystemAutomationFrameworkFunctionality/img17.jpeg]]
 
-Figure 4: Changing Test Parameters
-
 The snapshot shows the tests parameters area when a scenario is selected. Note that the "**Apply for Scenario**" becomes enabled only when value of one or more parameters is changes.
 
 There is a possibility that the operation will affect several tests, because of this a dialog opens and asks for user approval for the operation in order to commence.
 
  [[images/JSystemAutomationFrameworkFunctionality/img18.jpeg]]
-
-Figure 5: Applying Scenario Settings
 
 ### Parameter Reference
 
@@ -142,13 +128,9 @@ In order to work with parameters values references, perform the following:
 
 [[images/JSystemAutomationFrameworkFunctionality/img19.jpeg]]
 
-Figure 6: Adding a Reference
-
 5. Zoom in:
 
  [[images/JSystemAutomationFrameworkFunctionality/img20.png]]
-
-Figure 7: JSystem General Values
 
 6. In this example we added a reference to the SUT file
 
@@ -174,8 +156,6 @@ Summary.getInstance.setProperty("SummaryKey1","C:\Program Files\");
 JRunner parameter value:
 ${run:RunKey1} and ${summary: SummaryKey1}
 
-Table 3: Run Properties Code Example
-
 #### SUT File:
 
 The current SUT file tags can be accessed using the correct Xpath.
@@ -192,8 +172,6 @@ The syntax is **${sut:&lt;xpath&gt;}**
      <obj>enter user name</obj>
 </sut>
 ~~~~
-
-Table 4: SUT Code Example
 
 ##### JRunner Parameter Values
 
@@ -213,8 +191,6 @@ ${random:125.66:130.12}
 ~~~~
 
 
-Table 5: Randomization Code Example
-
 **From Group -** (for all parameters) a value will be selected randomly from a given group. Syntax: **${random:(First Value;Second Value;Third Value…)}**
 
 ##### Code Example
@@ -223,8 +199,6 @@ Table 5: Randomization Code Example
 ${random:(1;2;12;99)}
 ${random:("C:/Jsystem";"C:/Automation)}
 ~~~~
-
-Table 6: Randomization Code Example 2
 
 ### Scenario Parameters
 
@@ -268,12 +242,9 @@ Once the scenario parameters have been set they must be defined by performing th
 
 [[images/JSystemAutomationFrameworkFunctionality/img24.jpeg]]
 
-
 4. Zoom in.
 
-
 [[images/JSystemAutomationFrameworkFunctionality/img25.jpeg]]
-
 
 5. Incorporating the scenario parameters in the scenario also defines the parameter.
 
@@ -283,23 +254,17 @@ The behavioral characteristics of nesting several scenarios are as follows:
 
 1. Take the "**validateSetup**" scenario and add it to a scenario called "**setupMaster**"
 
-
- [[images/JSystemAutomationFrameworkFunctionality/img26.jpeg]]
-
+[[images/JSystemAutomationFrameworkFunctionality/img26.jpeg]]
 
 2. When selecting one of the instances of the "**validateVersion**" scenario the user can see that the values that were given to the parameters in the "**validateSetup**" scenarios are kept.
 
-
 [[images/JSystemAutomationFrameworkFunctionality/img27.jpeg]]
-
 
 3.Zoom in:
 
 [[images/JSystemAutomationFrameworkFunctionality/img28.jpeg]]
 
-
 4. The user can alter these values, by selecting the "**validateSetup**" as the root scenario; the original values of the parameters will not be changed.
-
 
 #### Master Scenario
 
