@@ -77,14 +77,14 @@ If everything has gone smoothly,  you should get a BUILD SUCCESS message and a p
 ~~~~
 └───my-tests-proj
 |          └───src
-|                     └───main
-|                                ├───assembly
-|                                ├───java
-|                                │        └───org
-|                                │                    └───jsystem -> Your test code comes here
-|                                └───resources
-|                                           ├───scenarios
-|                                           └───sut
+|                └───main
+|                       ├───assembly
+|                       ├───java
+|                       │     └───org
+|                       │          └───jsystem -> Your test code comes here
+|                       └───resources
+|                                  ├───scenarios
+|                                  └───sut
 ~~~~
 
 Create your first test
@@ -152,7 +152,7 @@ public class FileOperations extends SystemTestCase4 {
 ~~~~
 
 It is very common to forget to add setters and getters method to parameters. Remember this if you can’t see the parameters from the runner.
-However, this is enough for exposing parameters to the tests, if we will have more than one test in our class,  each test will expose the same parameters as the test we have just created. To associate the  test method with a subset of parameters, we will use the JSystem @TestProperties annotation which has a string array that is used to specify all the associated parameters.
+However, this is enough for exposing parameters to the tests, if we will have more than one test in our class,  each test will expose the same parameters as the test we have just created. To associate the  test method with a subset of parameters, we will use the JSystem '@TestProperties' annotation which has a string array that is used to specify all the associated parameters.
 
 ~~~~ Java
 	@Test
@@ -175,42 +175,64 @@ This will use Maven to compile the Java sources in the project target directory.
 Execute The tests
 We now have the minimum requirements for executing JSystem tests. Change directory to the runner folder and launch JSystem by clicking on the run.bat batch file or the run shell script according to your operating system.
 First, we will need to switch to our newly created project. From JSystem, Select File->Switch Project
+
+**IMAGE**
 Switch JSystem Project
-Switch JSystem Project
+
+
 In the file chooser dialog, select the project we have just created.
+
+**IMAGE**
 Select JSystem Project
-Select JSystem Project
+
 When JSystem finishes loading the project, the right side pane will display all the tests in the project. You can now select the test we have implemented and use the yellow arrow button for adding the test to the scenario
+
+**IMAGE**
 Select JSystem Test
-Select JSystem Test
+
 On the left pane, double click on the test to open the Test Info pane. In this pane you will be able to see the test parameter we have defined earlier.
+
+**IMAGE**
 Show JSystem Test Parameters
-Show JSystem Test Parameters
+
 Set the value for the parameter. Since the test is looking for a file in the current directory, we will select a file that we know exists in the runner root folder.
+
+**IMAGE**
 Setting JSystem Test Parameters
-Setting JSystem Test Parameters
+
 The scenario is ready. Click on the green play button to execute the test.
+
+**IMAGE**
 JSystem play button
-JSystem play button
+
 JSystem reporter tab shows the current execution reports. To see additional information, click on the log button
-Open JSystem HTML logs
-Open JSystem HTML logs
+
+**IMAGE**
+
 An HTML report would be opened on your default operating system browser.
-Get more descriptive
+
+## Get more descriptive
 Let’s get back to our test code and add some descriptive data.
-Test name
-By default, JSystem uses the class and method name for describing the tests. To use a more descriptive name for the test we will use the name field of the @TestProperties annotation
+
+### Test name
+By default, JSystem uses the class and method name for describing the tests. To use a more descriptive name for the test we will use the name field of the '@TestProperties' annotation
+
+~~~~ Java
 	@Test
 	@TestProperties(name = "Verify that file ${fileName} exists", paramsInclude = { "fileName" })
 	public void verifyFileExistence() {
 		File file = new File(fileName);
 		Assert.assertTrue(file.exists());
 	}
+~~~~
+
 Note that we can also use the test parameters as part of the test name.
-Test description
+
+### Test description
+
 It is important to describe to users what our test does exactly . JSystem displays the standard javadoc of the method in the Test Info tab.
 	
-
+~~~~ Java
 	/**
 	 * Verifies that the specified file exists in the current folder
 	 */
@@ -220,32 +242,49 @@ It is important to describe to users what our test does exactly . JSystem displa
 		File file = new File(fileName);
 		Assert.assertTrue(file.exists());
 	}
-Parameter description
+~~~~
+
+### Parameter description
 To add description to the test parameters, add JSystem @ParameterProperties annotation to the parameter setter method. Use the description field for the parameter description.
-	
+
+~~~~ Java
 	@ParameterProperties(description = "Expected file name")
 	public void setFileName(String fileName) {
 		this.fileName = fileName;
 	}
+~~~~
+
 Refresh the Runner
 To see all the awesome changes you have made, rebuild your project using Maven, switch to the runner and click on the refresh button.
+
+**IMAGE**
 JSystem Refresh Button
-JSystem Refresh Button
-Generate a System Objects project
+
+## Generate a System Objects project
 JSystem enables the user to adjust the automation changes via a modulated system referred to as system objects (SystemObjects), These SystemObjects communicates directly with the business logic of the product.
 JSystem has the ability to connect directly to the application API enabling low maintenance migration.
 Open your operating system console, change directory to the folder in which you would like to create the project, and type the following command
+
+~~~~
 > mvn archetype:generate -DarchetypeCatalog=http://maven.top-q.co.il/content/groups/public/archetype-catalog.xml
+~~~~
+
 You will be asked to select the archetype to use.
+
+~~~~
 Choose archetype:
 1: http://maven.top-q.co.il/content/groups/public/archetype-catalog.xml -> org.jsystemtest.archetypes:jsystem-tests-archetype (-)
 2: http://maven.top-q.co.il/content/groups/public/archetype-catalog.xml -> org.jsystemtest.archetypes:jsystem-so-archetype (-)
 Choose a number or apply filter (format: [groupId:]artifactId, case sensitive contains): :
+~~~~
 To generate from System Objects project archetype, select 2.
+
 In the following steps, you will be asked to select the JSystem version to be used.
+
+~~~~
 Choose org.jsystemtest.archetypes:jsystem-tests-archetype version:
-1: 6.0.01
-2: 6.0.02-SNAPSHOT
+1: 6.0.04
+2: 6.0.05-SNAPSHOT
 Select the latest stable version ,(which does not include SNAPSHOT in the name). In this case we will select 1.
 In the following step, you will be asked to define group Id, artifact Id, version and package.
 Define value for property ‘groupId’: : org.jsystem
@@ -258,23 +297,29 @@ artifactId: my-tests-proj
 version: 1.0-SNAPSHOT
 package: org.jsystem
 Y: : Y
+~~~~~
+
 In this example, we will use org.jsystem as groupId and my-so-proj as a artifactId. You can leave the default values for the version and package.
 If everything has gone smoothly,  you should get a BUILD SUCCESS message and a project with the following structure will be generated.
 └───my-so-proj
-|          └───src
-|                     └───main
-|                                ├───assembly
-|                                ├───java
-|                                │        └───org
-|                                │               └───jsystem –> Your system objects code comes here.
-|                                └───resources
-|                                           └───sut
+|       └───src
+|             └───main
+|                   ├───assembly
+|                   ├───java
+|                   │     └───org
+|                   │         └───jsystem –> Your system objects code comes here.
+|                   └───resources
+|                         └───sut
 |
+
 You can import the project as a Maven project to your favourite IDE or edit the source files using any text editor.
-Create your first System Object
+
+### Create your first System Object
 System Objects are Java modules used to interface with devices and applications in the testing environment.
 In the folder my-so-proj/src/main/java/org/jsystem, create a new Java class file with the name FileSystemSo.java.
 Edit the file and paste the following content:
+
+~~~~ Java
 package org.jsystem;
 
 import java.io.File;
@@ -299,14 +344,20 @@ public class FileSystemSo extends SystemObjectImpl {
 		this.folder = folder;
 	}
 }
+~~~~
 Close JSystem and open your operating system console. Change directory to my-so-proj project and type the following command:
+
+~~~~
 > mvn clean install
+~~~~
+
 If everything has gone smoothly, you should get a BUILD SUCCESS message and a my-so-proj directory will be created under Maven repository.
 Integrating test with System Object
 Add the System object project as a dependency
 Tests projects use the system objects for communicating with the system under test. To link the projects we should add the system objects project as a dependency in the tests project.
 Open the tests project, my-tests-proj POM.xml file. You can use Eclipse POM Maven Editor or just use your favorite text editor. Find the Dependencies section and add a section that describes your system object GAV coordinated (Group Id, Artifact ID and version).
- 
+
+~~~~XML
 <dependencies>
 .
 .
@@ -318,9 +369,15 @@ Open the tests project, my-tests-proj POM.xml file. You can use Eclipse POM Mave
 .
 .
 </dependencies>
+~~~~
+
 Lib folder
 Make sure JSystem is closed and open your operating system console. Change directory to my-tests-proj project and type the following command:
+
+~~~~
 > mvn clean install
+~~~~
+
 Maven will compile and build the project. Under my-so-proj project a new folder with name lib will be created that will contain the my-so-proj-1.0-SNAPSHOT.jar jar.
 my tests proj structure with lib
 my-tests-proj project structure
