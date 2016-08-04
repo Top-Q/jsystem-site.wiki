@@ -504,15 +504,6 @@ For example: "**sut.editor= jsystem.treeui.suteditor.TabbedSutXmlEditor**"
 In order to view an example of a custom SUT editor, go to the tabbed SUT editor:
 "**jsystem.treeui.suteditorTabbedSutXmlEditor**"
 
-## 1.4 Tabbed SUT Editor
-
-The tabbed SUT editor is a customizable editor, in which the programmer can control the properties that are exposed to the JRunner user.
-
- [[images/JSystemAutomationFrameworkFunctionality/img37.jpeg]]
-
-Figure 24: Tabbed SUT Editor
-
-When working with the tabbed SUT editor, each system object has its own tab, the user can edit only the SUT entries that the SUT author has decided to expose. In addition to each entry the author can add a description that explains the purpose of each entry.
 
 ### 1.4.2 System Object Browser
 
@@ -527,13 +518,13 @@ When working with the System Object browser it is assumed that system objects th
 1. Press on the "**System Object Browser**" button.
 
 
- [[images/JSystemAutomationFrameworkFunctionality/img38.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img37.jpeg]]
 **Figure**  **25**** : System Object Browser**
 
 
 2.The system object browser dialog will open with a list of all the system objects which are defined in the current SUT.
 
- [[images/JSystemAutomationFrameworkFunctionality/img39.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img38.jpeg]]
 
 **Figure**  **26**** : System Object Browser Selection**
 
@@ -543,14 +534,14 @@ Once the system object is selected, the JRunner starts the introspection process
 
 During the process a progress dialog appears.
 
- [[images/JSystemAutomationFrameworkFunctionality/img40.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img39.jpeg]]
 
 Figure 27: SUT Progress Bar
 
 
 4. Once the process is complete, a new "**autogen**" package appears, under it, are sub packages with system object name.
 
- [[images/JSystemAutomationFrameworkFunctionality/img41.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img40.jpeg]]
 
 Figure 28: New Package Autogen
 
@@ -580,7 +571,7 @@ The following section contains a list of scenario execution operations with a sh
 
 In order to run a scenario, press on the run button, or activate the play menu item (Execution ? Run).
 
- [[images/JSystemAutomationFrameworkFunctionality/img42.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img41.jpeg]]
 
 Figure 29: Scenario Run Button
 
@@ -591,7 +582,7 @@ When run is activated, a new JVM for scenario is spawned from JRunner JVM. The n
 In order to stop scenario execution, press on the stop button, or activate the stop menu item (Execution ? Stop).
 
 
- [[images/JSystemAutomationFrameworkFunctionality/img43.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img42.jpeg]]
 
 Figure 30: Scenario Stop Button
 
@@ -604,7 +595,7 @@ When the stop operation is activated the remote JVM that executes the scenario i
 In order to pause the scenario execution, press on the pause button, or activate the pause menu item (Execution ? Pause).
 
 
- [[images/JSystemAutomationFrameworkFunctionality/img44.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img43.jpeg]]
 
 Figure 31: Scenario Pause Button
 
@@ -618,13 +609,13 @@ When the run button is pressed again, the remote test JVM receives the run signa
 
 In order to signal the JRunner to freeze the execution on test failure, check the "**Freeze on fail**" check box:
 
- [[images/JSystemAutomationFrameworkFunctionality/img45.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img44.jpeg]]
 
 Figure 32: Freeze on Fail
 
 When a test fails a dialog opens and the JRunner waits for user input to continue execution.
 
- [[images/JSystemAutomationFrameworkFunctionality/img46.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img45.jpeg]]
 
 Figure 33: Freeze Exception Dialog
 
@@ -634,13 +625,13 @@ The JRunner module in JSystem, allows the user to track fixture navigation durin
 
 In order to track fixture navigation during scenario execution, select the fixtures tab.
 
- [[images/JSystemAutomationFrameworkFunctionality/img47.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img46.jpeg]]
 
 Figure 34: Fixture Services
 
 The Fixtures tab in the JRunner displays the fixtures that are defined in the system and their resulting hierarchical structure.
 
- [[images/JSystemAutomationFrameworkFunctionality/img49.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img47.jpeg]]
 
 Figure 35: JRunner Fixture View
 
@@ -648,13 +639,13 @@ During the execution of a scenario, the JRunner graphically navigates down the f
 
 #### 1.5.2.1 Manual Navigation to a Fixture
 
-In order to manually navigate to a fixture press the [[images/JSystemAutomationFrameworkFunctionality/img.png]] "**Go to**" button.
+In order to manually navigate to a fixture press the [[images/JSystemAutomationFrameworkFunctionality/img48.jpeg]] "**Go to**" button.
 
-To navigate through "**failTearDown**" methods, press the [[images/JSystemAutomationFrameworkFunctionality/img.png]] "**Fail to**" method as appears in the JRunner image.
+To navigate through "**failTearDown**" methods, press the [[images/JSystemAutomationFrameworkFunctionality/img49.jpeg]] "**Fail to**" method as appears in the JRunner image.
 
 #### 1.5.2.2 Setting the Current Fixture without Navigation
 
-In order to manually set the current fixture without having to navigate to it, select the fixture and press the [[images/JSystemAutomationFrameworkFunctionality/img.png]] "**set current**" button.
+In order to manually set the current fixture without having to navigate to it, select the fixture and press the [[images/JSystemAutomationFrameworkFunctionality/img50.jpeg]] "**set current**" button.
 
 ### 1.5.3 Analyzing an Execution with the JRunner Log
 
@@ -665,7 +656,7 @@ During scenario execution, report events are sent to the JRunner by the reporter
 
 In order to view the execution progress, select the "**Reporter**" tab.
 
- [[images/JSystemAutomationFrameworkFunctionality/img50.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img51.jpeg]]
 
 Figure 36: Reporter Tab Progress
 
@@ -680,13 +671,13 @@ The JReporter table shows the following information:
 
 In order to see the full execution log press on the "**Log**" button or go to View?Log
 
- [[images/JSystemAutomationFrameworkFunctionality/img51.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img52.jpeg]]
 
 Figure 37: JRunner Log
 
 The default browser is opened in the HTML JReporter default.html page.
 
- [[images/JSystemAutomationFrameworkFunctionality/img52.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img53.jpeg]]
 
 Figure 38: JSystem Summary Report
 
@@ -704,7 +695,7 @@ The log pages can be found under "**runner path**** -> ****log**** -> ****curren
 
 When selecting a test from the list, the test log is shown on the right hand side of the HTML browser.
 
- [[images/JSystemAutomationFrameworkFunctionality/img53.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img54.jpeg]]
 
 Figure 39: JSystem Reporter Drill Down
 
@@ -729,7 +720,7 @@ In order to see the list of "**library jars**" that the JRunner uses, their orde
 
 In order to open the "**JAR List**" dialog select from the tools menu: Tools->Show Jars List.
 
- [[images/JSystemAutomationFrameworkFunctionality/img54.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img55.jpeg]]
 
 Figure 40: JAR List
 
@@ -739,20 +730,20 @@ The dialog shows a table of all the jars that JRunner uses in the class patch. B
 
 In order to find a specific jar in the jars list, enter the "**jar name**" (or part of the name) in the find jar text input field and then press on the "**Find Jars**" button.
 
- [[images/JSystemAutomationFrameworkFunctionality/img55.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img56.jpeg]]
 
 Figure 41: Finding JAR
 
 **Note: Matching jars are moved to the top of the list and marked in bold.**
 
- [[images/JSystemAutomationFrameworkFunctionality/img56.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img57.jpeg]]
 
 Figure 42: Matching JAR's
 
 Another method can be used in order to find jars in the list, by sorting the list.
 In order to sort the list, press on the "**Sort Jars**" button. To the right of the button the jars order results can be viewed in the text field.
 
- [[images/JSystemAutomationFrameworkFunctionality/img57.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img58.jpeg]]
 
 Figure 43: Sorting JAR Lists
 
@@ -760,7 +751,7 @@ Figure 43: Sorting JAR Lists
 
 The JSystem "**Properties Dialog**" enables the user to configure the JSystem JRunner preferences.
 
- [[images/JSystemAutomationFrameworkFunctionality/img58.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img59.jpeg]]
 
  Figure 44: JSystem Properties Dialog
 
@@ -781,21 +772,21 @@ In order to open the JSystem properties dialog from the JRunner, go to Tools -->
 - **List box** - Enable the user to choose the desired value from a list of options.
 
 
- [[images/JSystemAutomationFrameworkFunctionality/img59.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img60.jpeg]]
 
  Figure 45: Properties Dialog Runner Tab
 
 - **Text field** - To allow the user to type in the desired value
 
 
- [[images/JSystemAutomationFrameworkFunctionality/img60.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img61.jpeg]]
 
  Figure 46: Properties Dialog, Setting the Parameters
 
 - **File Chooser** – In order to allow the user to browse and select files or directories.
 
 
- [[images/JSystemAutomationFrameworkFunctionality/img61.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img62.jpeg]]
 
  Figure 47: Properties Dialog - Selecting a File
 
@@ -840,13 +831,13 @@ This section describes JRunner operations that are common to the JRunner module 
 In order to change the automation project that appears in the JRunner, select the "**Switch Project**" option from the "**File**" menu.
 
 
- [[images/JSystemAutomationFrameworkFunctionality/img62.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img63.jpeg]]
 
 Figure 48: Switching Projects
 
 Once the selection has been made, the "**Select tests classes directory**" dialogue opens, browse to the classes folder of the automation project that you require and select it.
 
- [[images/JSystemAutomationFrameworkFunctionality/img63.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img64.jpeg]]
 
 Figure 49: Selecting Test Class Directory
 
@@ -854,9 +845,9 @@ Figure 49: Selecting Test Class Directory
 
 #### 1.6.1.1 Refresh
 
-After making code changes or configuration changes (by altering the jsystem.properties file), new compiled code and or configuration have to be reloaded into the JRunner. In order to reload configurations and or code press on the   [[images/JSystemAutomationFrameworkFunctionality/img.png]] "**Refresh**" button.
+After making code changes or configuration changes (by altering the jsystem.properties file), new compiled code and or configuration have to be reloaded into the JRunner. In order to reload configurations and or code press on the   [[images/JSystemAutomationFrameworkFunctionality/img65.png]] "**Refresh**" button.
 
- [[images/JSystemAutomationFrameworkFunctionality/img64.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img66.jpeg]]
 
 Figure 50: Refreshing a Project
 
@@ -864,21 +855,21 @@ Figure 50: Refreshing a Project
 
 The purpose of the export wizard is to allow the user to pack and compress the automation environment after it is debugged and tested, now deploy the packed environment on a clean machine.
 
-In order to export the automation environment select the "**Export Project**" option from the "**File**" menu, or press on the [[images/JSystemAutomationFrameworkFunctionality/img65.png]] "**Export Project**" tool bar button.
+In order to export the automation environment select the "**Export Project**" option from the "**File**" menu, or press on the [[images/JSystemAutomationFrameworkFunctionality/img67.png]] "**Export Project**" tool bar button.
 
- [[images/JSystemAutomationFrameworkFunctionality/img66.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img68.jpeg]]
 
 Figure 51: JSystem Report Wizard
 
 Pressing on the Export Project button initiates a wizard. Now press the "**next**" button in order to configure the export information.
 
- [[images/JSystemAutomationFrameworkFunctionality/img67.png]]
+ [[images/JSystemAutomationFrameworkFunctionality/img69.jpeg]]
 
 Figure 52: First Export Wizard Window
 
 #### 1.6.2.1 Export Configuration
 
- [[images/JSystemAutomationFrameworkFunctionality/img68.jpeg]]
+ [[images/JSystemAutomationFrameworkFunctionality/img70.jpeg]]
 
 Figure 53: Export Configuration Wizard
 
