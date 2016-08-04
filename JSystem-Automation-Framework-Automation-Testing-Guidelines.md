@@ -7,7 +7,7 @@
 The following section details the guidelines and procedure required to design and build automated testing environments.
 
 
- **IMAGE**
+[[images/AutomationTestingGuidelines/img1.jpeg]]
 
 Figure 310: Automation Test Basic Life Cycle
 
@@ -41,7 +41,7 @@ JSystem Automation Framework refers to user profile definitions to clearly defin
 
 The basis for the design and extraction requirements of the test environment is first calculated by ascertaining the set up needs of the system.  The Programmer then calculates whether run-time setup-swapping is required.
 
- **IMAGE**
+[[images/AutomationTestingGuidelines/img2.jpeg]]
 
 Figure 311: Basic test Design Considerations
 
@@ -57,13 +57,13 @@ When designing a test the inter-test relationship must be taken into considerati
 
 The automation life cycle can be divided into four main stages of automation project development, Module, Assembly, Deploy and Manage.
 
- **IMAGE**
+[[images/AutomationTestingGuidelines/img3.jpeg]]
 
 Figure 312: Automation Stages
 
 The illustration below details the four development stages of an automation cycle. It shows the chronological order of operations required to develop the module, showing the different interactive relationships of certain elements within the development process.
 
- **IMAGE**
+[[images/AutomationTestingGuidelines/img4.jpeg]]
 
 Figure 313: Detailed Automation Life Cycle
 
