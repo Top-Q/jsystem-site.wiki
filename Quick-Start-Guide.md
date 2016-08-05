@@ -87,7 +87,7 @@ If everything has gone smoothly,  you should get a BUILD SUCCESS message and a p
 |                                  └───sut
 ~~~~
 
-Create your first test
+### Create your first test
 
 **You can import the project as a Maven project to your favorite IDE or edit the source files using any text editor.**
 
@@ -163,7 +163,7 @@ However, this is enough for exposing parameters to the tests, if we will have mo
 	}
 ~~~~
 
-Build the project
+### Build the project
 If you are using any popular IDE like Eclipse or Intellij, and the IDE is configured to perform automatic build,  you can skip this step. 
 Before executing our tests we will need to compile the project. Open your operating system console, change directory to the project root folder and type the following command
 
@@ -172,7 +172,8 @@ Before executing our tests we will need to compile the project. Open your operat
 ~~~~
 
 This will use Maven to compile the Java sources in the project target directory.
-Execute The tests
+
+### Execute The tests
 We now have the minimum requirements for executing JSystem tests. Change directory to the runner folder and launch JSystem by clicking on the run.bat batch file or the run shell script according to your operating system.
 First, we will need to switch to our newly created project. From JSystem, Select File->Switch Project
 
@@ -301,6 +302,8 @@ Y: : Y
 
 In this example, we will use org.jsystem as groupId and my-so-proj as a artifactId. You can leave the default values for the version and package.
 If everything has gone smoothly,  you should get a BUILD SUCCESS message and a project with the following structure will be generated.
+
+~~~~
 └───my-so-proj
 |       └───src
 |             └───main
@@ -311,8 +314,9 @@ If everything has gone smoothly,  you should get a BUILD SUCCESS message and a p
 |                   └───resources
 |                         └───sut
 |
+~~~~
 
-You can import the project as a Maven project to your favourite IDE or edit the source files using any text editor.
+You can import the project as a Maven project to your favorite IDE or edit the source files using any text editor.
 
 ### Create your first System Object
 System Objects are Java modules used to interface with devices and applications in the testing environment.
@@ -371,23 +375,30 @@ Open the tests project, my-tests-proj POM.xml file. You can use Eclipse POM Mave
 </dependencies>
 ~~~~
 
-Lib folder
+### Lib folder
 Make sure JSystem is closed and open your operating system console. Change directory to my-tests-proj project and type the following command:
 
 ~~~~
 > mvn clean install
 ~~~~
 
-Maven will compile and build the project. Under my-so-proj project a new folder with name lib will be created that will contain the my-so-proj-1.0-SNAPSHOT.jar jar.
+Maven will compile and build the project. Under **my-so-proj** project a new folder with name *lib* will be created that will contain the **my-so-proj-1.0-SNAPSHOT.jar** jar.
+
+**IMAGE**
 my tests proj structure with lib
-my-tests-proj project structure
-If JSystem wasn’t closed during the command execution, JSystem would lock the Jar files under lib and Maven will not be able to replace them with new ones.
+
+
+**If JSystem wasn’t closed during the command execution, JSystem would lock the Jar files under lib and Maven will not be able to replace them with new ones.**
+
 JSystem does not and should not work with Maven dependency mechanism. For that reason, every time you build your tests project the Maven assembly plugin is configured to create lib folder under your tests root project and copy all the dependencies which are not already included in JSystem to this folder.
 When JSystem begins to execute the projects tests it includes all the jars that are located in the lib folder to the Java class path.
-If you want to exclude some of the jars from being copied to the lib folder, for example, your tests project jar, edit the create-lib.xml file that is located in src/main/assembly folder.
-.
-Use the system object in the test
+
+**If you want to exclude some of the jars from being copied to the lib folder, for example, your tests project jar, edit the create-lib.xml file that is located in src/main/assembly folder.**
+
+## Use the system object in the test
 To instantiate the SO from the test add the following method:
+
+~~~~ Java
         
     private FileSystemSo fileSystem;
 
@@ -395,10 +406,15 @@ To instantiate the SO from the test add the following method:
 	public void setUp() throws Exception {
 		fileSystem = (FileSystemSo) system.getSystemObject("fileSystemSo");
 	}
-@Before is used to execute set of preconditions before executing every test in the class.
-Learn more about @Before
+~~~~
+
+**'@Before' is used to execute set of preconditions before executing every test in the class.**
+
+[Learn more about @Before](http://junit.sourceforge.net/javadoc/org/junit/Before.html)
+
 Edit the test file and paste the following content:
-    
+
+~~~~ Java
 package org.jsystem;
 
 import jsystem.framework.ParameterProperties;
@@ -438,21 +454,30 @@ public class FileOperations extends SystemTestCase4 {
     }
 
 }
+~~~~
+
 4. Use System Under Test (SUT) independence
 SUT Independence is the ability to run the same test on different setups without changing the test.
-Learn more about SUT
+[Learn more about SUT](http://jsystem.org/sut-independence/#SUTIndependence)
+
 To create a SUT file, open JSystem and click on the SUT Planner button.
+**IMAGE**
 JSystem SUT Planner Button
-JSystem SUT Planner Button
+
 Mark the System Under Test icon and click on the Add System Object button.
+
+**IMAGE**
 JSystem Add System Object Button
-JSystem Add System Object Button
+
 Select FileSystemSo System object
-JSystem select File System SO
+
+**IMAGE**
 JSystem select File System SO Button
+
 Set a name for the System object
+**IMAGE**
 JSystem name SO
-JSystem name SO
+
 Set a folder name for fileSystemSo data member, folder. (e.g. c:\) and click on the save button.
 Set Value For Folder Name
 Set Folder Name
