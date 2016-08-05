@@ -1,18 +1,18 @@
-#JSystem GUI
-##Interface Overview
+# Interface Overview
+
 Once the developer has written a test or tests in java using the Eclipse development environment they are then saved in the classes folder, to open the files within the JSystem Automation Framework click the “Switch Project” button, then follow the directory path in order to select the tests classes directory/project folder/classes and then click the “Open” button. The tests are then opened and appear in the “Test Tree” tab in the JSystem Automation Framework. The following section describes the JSystem Automation Framework GUI interface displaying a standard test scenario setup within the interface layout.
 
-##JSystem Automation Framework Main Application Interface
+## JSystem Automation Framework Main Application Interface
 The JSystem work environment is divided into two main modules, the scenario editor where the scenarios are built and configured and the scenario JRunner, where configured test scenarios are run, analyzed and published.
 
 [[images/jsystem GUI_1.JPG]]
 
-##Building JSystem Scenarios
+## Building JSystem Scenarios
 The scenario editor is divided into five tabs the most important of which is the “Tree Tab” that display the list of tests as they were written in java code adhering to the java hierarchical layout convention. These tests are dived into classes and function methods that appear with check boxes alongside them. To create a new scenario the user simply checks the required method or methods, clicks on the “Add to Test Scenario” button and the methods are added to the scenario JRunner pane.
 
 The user can now run the test scenario by pressing the play button, JSystem then contacts the SUT and performs the test method functions that have been imported into the scenario JRunner from the scenario editor.
 
-##Main Tool Bar Buttons
+## Main Tool Bar Buttons
 The following table describes the JSystem Application buttons and their functionality.
 
 [[images/jsystem GUI_2.JPG]]
@@ -30,35 +30,35 @@ In order to create a new scenario the user simply checks the required method or 
 
 The user can now run the test scenario by pressing the “**play**” button, JSystem then contacts the SUT and performs the test method functions that have been imported into the scenario runner from the scenario studio editor.
 
-###Scenario JRunner Buttons
+### Scenario JRunner Buttons
 The following table displays the function buttons of the Scenario runner. 
 
 [[images/jsystem GUI_5.JPG]]
 
 **Table 2: Scenario Panel Buttons**
 
-###Flow Control Toolbar
+### Flow Control Toolbar
 The purpose of flow controls is to add increased functionality to scenario test executions by adding logical programming elements such as if, else, switch case and for.
 
 [[images/jsystem GUI_6.JPG]]
 
 **Figure 3: Flow Control Toolbar** 
 
-###Scenario Test Run Progress Bar
+### Scenario Test Run Progress Bar
 This progress bar visually displays the test runs progress position, and the amount of time remaining until the completion of all loaded tests in the Scenario JRunner. 
 
 [[images/jsystem GUI_7.JPG]]
 
 **Figure 4: Scenario Test Run Progress Bar**
 
-####Scenario Runner Tree Test Icons
+#### Scenario Runner Tree Test Icons
 The icons in **Table 50** appear in the Scenario JRunner panel as the test scenario runs in a downward direction, as the test passes the item one of the following icons appears reflecting the relevant information detailed in the table below.
 
 [[images/jsystem GUI_8.JPG]]
 
 **Table 3: Scenario Tree Test Icons**
 
-###Agent Toolbar
+### Agent Toolbar
 The JSystems JRunner provides the user with the ability to connect to a remote agent via the “Agent Toolbar”.
 
 [[images/jsystem GUI_9.JPG]]
@@ -67,7 +67,7 @@ The JSystems JRunner provides the user with the ability to connect to a remote a
 
 Use the Connect to Agent button in order to connect to the remote agent address as defined in the input field.
 
-####Recent Connections
+#### Recent Connections
 The drop down list on the right hand side of the IP input field provides the user with the agent connection recent history. The list is saved in the jsystem.properties file.
 ####Agent Toolbar Icons
 
@@ -84,7 +84,7 @@ The test tree tab contains the test, fixtures and test scenarios that have alrea
 
 **Figure 6: Test Tree Tab ** 
 
-####Test Tree Icons
+#### Test Tree Icons
 
 [[images/jsystem GUI_12.JPG]]
 
@@ -95,14 +95,14 @@ The Reporter tab acts as a refined progress display window, it does not display 
 
 **Figure 7: Reporter Tab**
 
-####Agent Tabs
+#### Agent Tabs
 Once an agent is added to the “**Agents List**” dialog, a new sub-tab is opened for the agent in the “**Reporter**” tab. By pressing the tab, the user can see the report messages sent from the remote agent execution. The tab also shows the status of the connection to the remote agent.
 
 [[images/jsystem GUI_14.JPG]]
 
 **Figure 8: Agent Tab Control**
 
-####Test Tree Tab Status Colors and Icons
+#### Test Tree Tab Status Colors and Icons
 
 [[images/jsystem GUI_15.JPG]]
 
