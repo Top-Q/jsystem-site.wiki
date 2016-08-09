@@ -16,7 +16,7 @@
     * [[System Object Lifecycle|System-Object-Lifecycle]]
 * [[Services|Additional-Services]]
     * [[Run and Summary Properties|Run-and-Summary-Properties]]
-    * Reports
+    * [[Reports|Reports]]
     * Analyzers
     * Monitors
     * Fixtures
