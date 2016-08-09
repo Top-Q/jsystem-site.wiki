@@ -7,6 +7,8 @@ The test author has control over the user’s JRunner experience by authoring th
 
 The following section discusses how the tests author implements enhancements and additional capabilities to the scenarios editor.
 
+## Test and Parameters Annotations
+Jsystem provides an extended **“TestProperties”** annotation called the **“ParameterProperties”** annotation. This annotation replaces the old **“javadoc”** annotations used until the release of JSystem 5.1, such as **“params.include”**, **“params.exclude”** and section.
 
 ### Annotations Usage
 
