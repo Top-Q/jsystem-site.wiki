@@ -6,6 +6,7 @@
     * [[Interface Overview|Interface-Overview]]
     * [[Framework Functionality|Framework-Functionality]]
 * [[Building Blocks|Building-Blocks]]
+    * [[Writing Building Blocks|Writing-Building-Blocks]]
     * [[Defining Test Parameters|Defining-Test-Parameters]]
     * [[Test and Parameters Annotations|Test-and-Parameters-Annotations]]
     * [[Advanced Test Parameter Customization|Advanced-Test-Parameter-Customization]]
