@@ -6,12 +6,11 @@ Using Java introspection the System Object browser generates tests that expose S
 
 When working with the System Object browser it is assumed that system objects that define the model of the SUT are written correctly and work well.
 
-
 1. Press on the "**System Object Browser**" button.
 
- [[images/JSystemAutomationFrameworkFunctionality/img37.jpeg]]
+[[images/JSystemAutomationFrameworkFunctionality/img37.jpeg]]
 
-2.The system object browser dialog will open with a list of all the system objects which are defined in the current SUT.
+2. The system object browser dialog will open with a list of all the system objects which are defined in the current SUT.
 
 [[images/JSystemAutomationFrameworkFunctionality/img38.jpeg]]
 
