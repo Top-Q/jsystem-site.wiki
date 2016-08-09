@@ -2,8 +2,7 @@
     * [[General Description|General-Description]]
     * [[Quick Start Guide|Quick-Start-Guide]]
     * [[Automation Testing Guidelines|Automation-Testing-Guidelines]]
-* The JSystem Runner
-    * [[Interface Overview|Interface-Overview]]
+* [[Interface Overview|Interface-Overview]]
     * [[Framework Functionality|Framework-Functionality]]
 * [[Building Blocks|Building-Blocks]]
     * [[Writing Building Blocks|Writing-Building-Blocks]]
