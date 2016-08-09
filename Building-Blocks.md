@@ -9,23 +9,6 @@ The following section discusses how the tests author implements enhancements and
 
 
 
-## System Object Lifecycle
-In addition to instancing a system object the framework can also manages the system object lifecycle.
-
-### Initialization and Termination
-When a system object is fetched for the first time, it is entered into the internal system map. The next time that the system object is requested there is no need to re-initiate the system object; it is simply fetched from the internal system map. System objects run in one of two life time modes: 
-
-1. Test life time 
-2. Permanent life time. 
-
-When running in **“test life time”** mode, the system object is disposed at the end of each test. As a result, the **“close()”** method is called at the end of the test. The next time the system object is requested using the **“getSystemObject”** method; the system object is instantiated again.
-
-When running in **“permanent life time”** mode system object it is disposed of before the test JVM is disposed. The default system object life time mode is **“permanent lifetime”**.
-
-### Pause and Stop
-The JRunner allows the user who executes the scenario to pause and stop scenario execution. Before execution of scenario is paused the **“pause”** method of all system objects in framework map is called. When execution is resumed, the **“resume”** method is invoked. 
-
-**Note:** When stopping a tests execution by using the [[images/clip_image0204.gif]] **“stop”** button, the scenario execution is stopped without first disposing the system objects.
 
 ## TestListener Class
 The system object can implement the interface **“junit.framework.TestListener”** method. By doing so, the system object will be signaled upon test execution of events. An example of a system object that implements the **“TestListener”** interface is as follows: The **“addError”**, **“addFailure"**,**"endTest”** and **“startTest”** are **“TestListener”** methods. The **“startTest”** and **“endTest”** are invoked whenever a test starts and or ends the **“addError”** is called whenever a test fails due to execution error; the **“addFailure”** method is called whenever a test fails due to assertion problem.
