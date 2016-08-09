@@ -17,8 +17,8 @@
 * [[Services|Additional-Services]]
     * [[Run and Summary Properties|Run-and-Summary-Properties]]
     * [[Reports|Reports]]
-    * Analyzers
-    * Monitors
+    * [[Analyzers|Analyzers]]
+    * [[Monitors|Monitors]]
     * Fixtures
     * Additional Services
 * [[Advanced Functionality|Advanced-Functionality]]
