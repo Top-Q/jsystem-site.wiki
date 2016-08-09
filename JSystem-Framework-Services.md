@@ -1,6 +1,6 @@
 # JSystem Framework Services
 
-##4.1 JSystem Framework Services Overview
+##JSystem Framework Services Overview
 The JSystem Framework services refer to the set of API software applications provided by the JSystem Automation Platform that enable the user to develop and provide improved and streamlined project automation.
 
 [[images/chapter_4_figure_54.jpg]]
@@ -858,7 +858,7 @@ The snapshot shows the JRunner when the interactive message is processed.
  
 **Figure 69: Reporter Popup JRunner Example**
  
-##1.7   Analyzers
+## Analyzers
 Analyzers provide an easy way to verify “SystemObjects” (driver) operations. The system object operations are used to manage and or receive information from the SUT. Every operation takes the result object and defines it as the object to be analyzed using the “setTestAgainstObject” method. Thus, the analyzers can be used to analyze the object and compare it with an expected result. 
 The analysis service comprises an architecture that supports two kinds of users, an advanced programmer that writes the system object and analyzers, and users that use the analyzers to in order to examine operation results.
 Predefined analyzers provide an easy method to verify system object operations. Every system object operation takes the command output and sets it to be the “testAgainst” object.
