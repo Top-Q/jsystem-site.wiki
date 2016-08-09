@@ -74,6 +74,30 @@ In order to change and correct the order of the parameters tabs, click on the "*
 2. **Alphabetical** – alpha numeric sort by tab name.
 
 
+## General Operations
+
+This section describes JRunner operations that are common to the JRunner module and to the scenario studio module.
+
+### Switch Project
+
+In order to change the automation project that appears in the JRunner, select the "**Switch Project**" option from the "**File**" menu.
+
+
+[[images/JSystemAutomationFrameworkFunctionality/img63.jpeg]]
+
+Once the selection has been made, the "**Select tests classes directory**" dialogue opens, browse to the classes folder of the automation project that you require and select it.
+
+[[images/JSystemAutomationFrameworkFunctionality/img64.jpeg]]
+
+**Note: The JRunner validates that the selected automation project includes the "SUT" package in the "tests" folder and in it at least one SUT file. If not, the user is asked to re-select the automation project folder.**
+
+#### Refresh
+
+After making code changes or configuration changes (by altering the jsystem.properties file), new compiled code and or configuration have to be reloaded into the JRunner. In order to reload configurations and or code press on the   [[images/JSystemAutomationFrameworkFunctionality/img65.png]] "**Refresh**" button.
+
+[[images/JSystemAutomationFrameworkFunctionality/img66.jpeg]]
+
+
 ## Working with Sub-Scenarios
 
 When using the scenario studio the user can build a compound scenario. To add a sub-scenario to the root scenario or to one of the sub scenarios of the root scenario perform the following steps:
