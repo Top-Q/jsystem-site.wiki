@@ -8,6 +8,7 @@
     * [[Scenario Parameters|Scenario-Parameters]]
     * [[Parameter Reference|Parameter-Reference]]
     * [[Flow Control|Flow-Control]]
+    * [[Fixtures|Fixtures-UI]]
 * [[Building Blocks|Building-Blocks]]
     * [[Writing Building Blocks|Writing-Building-Blocks]]
     * [[Defining Test Parameters|Defining-Test-Parameters]]
