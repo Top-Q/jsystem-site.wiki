@@ -4,13 +4,14 @@
 
 
 
-# JSystem Tests
-JSystem tests are simple JUnit tests that can be extended in order to support Jsystem multi-type user service.
+# Writing JSystem Building Blocks
+
+JSystem BB's are simple JUnit tests that can be extended in order to support Jsystem multi-type user service.
 Traditionally, jsystem tests are Junit 3.x tests, since JSystem 5.1 we support JUnit4 tests. All Jsystem services support Junit3 and JUnit4.
 New tests should be written in JUnit4.
 
 ## JUnit 4 Support for Test Authoring
-JUnit 4 was originally released two years ago, it brought about a new cleaner style of writing test cases. Tests written in the JUnit 4 style no longer depend on a specific method naming convention (starting each method name with the word test, calling the set up and tear down methods setUp and tearDown). Instead, the user can use annotations to mark methods as tests as well as additional methods to be run before or after test methods.
+JUnit 4 brought about a new cleaner style of writing test cases. Tests written in the JUnit 4 style no longer depend on a specific method naming convention (starting each method name with the word test, calling the set up and tear down methods setUp and tearDown). Instead, the user can use annotations to mark methods as tests as well as additional methods to be run before or after test methods.
 This latest version of JSystem adds s JUnit 4 support. JSystem still supports the Junit 3 test style.
 
 ~~~~ Java
