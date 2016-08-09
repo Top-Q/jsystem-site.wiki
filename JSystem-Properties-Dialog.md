@@ -61,6 +61,6 @@ The "**default properties**" refers to all of the properties saved into "**jsyst
 
 In the event that the user chooses to restore the defaults, the "**jsystem.properties"** file will be deleted from the system file and will be recreated during the JRunner reload, with the system default values.
 
-**Note: By reopening the "jsystem.properties" file, most of the properties will not appear in the file, because only the properties that are change are saved into the new file.**
+**Note:** By reopening the "jsystem.properties" file, most of the properties will not appear in the file, because only the properties that are change are saved into the new file.
 
 **Cancel** - Will discard all changes and close the dialog.
