@@ -6,9 +6,8 @@
     * [[Interface Overview|Interface-Overview]]
     * [[Framework Functionality|JSystem-Automation-Framework-Functionality]]
 * [[Building Blocks|Building-Blocks]]
-    * JSystem Tests
     * [[Defining Test Parameters|Defining-Test-Parameters]]
-    * Test Annotations
+    * [[Test and Parameters Annotations|Test-and-Parameters-Annotations]]
 * System Objects
     * Writing System Objects
     * The SUT Service
