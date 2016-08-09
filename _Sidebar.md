@@ -11,6 +11,7 @@
     * [[Parameter Reference|Parameter-Reference]]
     * [[Flow Control|Flow-Control]]
     * [[SUT Editor|SUT-Editor]]
+    * [[JSystem Properties Dialog|JSystem-Properties-Dialog]]
     * [[System Object Browser|System-Object-Browser]]
     * [[Fixtures|Fixtures-UI]]
 * [[Building Blocks|Building-Blocks]]
