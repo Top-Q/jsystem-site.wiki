@@ -72,3 +72,20 @@ In order to change and correct the order of the parameters tabs, click on the "*
 
 1. **Predefined** – as defined by test author.
 2. **Alphabetical** – alpha numeric sort by tab name.
+
+
+## Working with Sub-Scenarios
+
+When using the scenario studio the user can build a compound scenario. To add a sub-scenario to the root scenario or to one of the sub scenarios of the root scenario perform the following steps:
+
+1. Select the test in the scenario after which the sub scenario will be added.
+1. Select the scenario you want to add in the "**Test Tree**".
+1. Press on the "**Add test to scenario**" button.
+
+#### Working with Multiple Instances of a Sub Scenario
+
+A scenario can be added several times as a sub-scenario. When editing a sub scenario note the following:
+
+1. Changing the test order or removing or add tests to scenario the changes made to the sub scenario will affect all sub scenario instances.
+1. Editing test parameters, changes will affect only the sub scenario instance that is working on.
+1. Changing user documentation, meaningful name and or comment of a sub scenario only affects the instance that is being working on.
