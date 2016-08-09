@@ -27,8 +27,78 @@ In order to work with parameters values references, perform the following:
 
 5. Zoom in:
 
- [[images/JSystemAutomationFrameworkFunctionality/img20.png]]
+[[images/JSystemAutomationFrameworkFunctionality/img20.png]]
 
 6. In this example we added a reference to the SUT file
 
 At run time, before test is executed, the system will go to the SUT file, to the Xpath "**device1/ip**" and will replace "**${sut:device1/ip}"** with the value found in the SUT file.
+
+## RunProperties and Summary:
+
+"**RunProperties**" and the "**Summary**" file can be accessed in the code as follows:
+
+~~~~ Java
+RunProperties.getInstance().setRunProperty(key,value).
+Summary.getInstance.setProperty(key,value).**
+~~~~
+
+The values can be gathered later on by using the parameters:
+`${run:\<key\>}` or `${summary:\<key\>}` accordingly.
+
+### Code Example
+
+~~~~ Java
+RunProperties.getInstance().setRunProperty("RunKey1","12");
+Summary.getInstance.setProperty("SummaryKey1","C:\Program Files\");
+~~~~
+
+JRunner parameter value:
+`${run:RunKey1}` and `${summary: SummaryKey1}`
+
+**Reference**: More information on Run and Summary properties can be found in the [[Run and Summary Properties|Run-and-Summary-Properties]] section.
+
+
+## SUT File:
+
+The current SUT file tags can be accessed using the correct Xpath.
+The syntax is **${sut:&lt;xpath&gt;}**
+
+### SUT Code Example
+
+~~~~ XML
+<sut>
+    <device1>
+         <class>sysobj.Device1</class>
+         <password>guy</password>        
+    </device1>
+     <obj>enter user name</obj>
+</sut>
+~~~~
+
+### JRunner Parameter Values
+
+`${sut:device1/password}`
+
+` ${sut:obj}`
+
+## Randomization
+
+**By Range** - (for numerical parameters only) A number can be selected randomly within a given range. Syntax: `${random:\<Low Value\>:\<High Value\>}|`
+
+### Code Example
+
+~~~~
+${random:1:15}
+${random:125.66:130.12}
+~~~~
+
+
+**From Group -** (for all parameters) a value will be selected randomly from a given group. Syntax: `${random:(First Value;Second Value;Third Value…)}`
+
+### Code Example
+
+~~~~
+${random:(1;2;12;99)}
+${random:("C:/Jsystem";"C:/Automation)}
+~~~~
+
