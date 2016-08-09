@@ -1,5 +1,12 @@
 # System Object Browser
 
+The purpose of the System Object browser feature is to allow the JRunner user (not a Java programmer) to implement scenarios without having to write JSystem tests.
+
+Using Java introspection the System Object browser generates tests that expose System Object functionality, once the tests are generated, the user can select these tests and compose a scenario from these tests.
+
+When working with the System Object browser it is assumed that system objects that define the model of the SUT are written correctly and work well.
+
+
 1. Press on the "**System Object Browser**" button.
 
  [[images/JSystemAutomationFrameworkFunctionality/img37.jpeg]]
