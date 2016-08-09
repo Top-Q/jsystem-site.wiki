@@ -5,6 +5,7 @@ Run properties are required in order to enable tests to communicate with each ot
 *Setting the Run Property Code Example*
 
 ~~~~JAVA
+/**
 * Run properties are properties which
 * purpose is to help tests to share information.
 * When running in run.mode 1 (1 jvm for all tests) , this is not a problem since
@@ -32,9 +33,11 @@ public void testRunPropertiesSecondTest() throws Exception {
 
 ## Summary Properties
 Summary properties are run properties that are not deleted between test runs. These summary properties are set by tests and not read by other tests, they are used by two other JSystem services:
-* The HTML JReporter
+* The HTML Reporter
 * The JRunner publisher
+
 The summary properties service has four pre defined properties that are created by the framework:
+
 * **Date** – Scenario execution start date and time.
 * **Station** – Machine IP.
 * **User** – User name taken from local machine.
