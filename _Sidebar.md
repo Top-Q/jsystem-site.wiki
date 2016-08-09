@@ -12,7 +12,7 @@
 * System Objects
     * Writing System Objects
     * The SUT Service
-    * System Object Life Cycle
+    * [[System Object Lifecycle|System-Object-Lifecycle]]
 * Services
     * Reports
     * Analyzers
