@@ -12,7 +12,7 @@
     * [[TestListener Interface|TestListener-Interface]]
 * [[System Objects|System-Objects]]
     * [[Writing System Objects|Writing-System-Objects]]
-    * The SUT Service
+    * [[The SUT Service|The-SUT-Service]]
     * [[System Object Lifecycle|System-Object-Lifecycle]]
 * [[Services|Additional-Services]]
     * [[Run and Summary Properties|Run-and-Summary-Properties]]
