@@ -3,7 +3,6 @@
     * [[Quick Start Guide|Quick-Start-Guide]]
     * [[Automation Testing Guidelines|Automation-Testing-Guidelines]]
 * [[Interface Overview|Interface-Overview]]
-    * [[Framework Functionality|Framework-Functionality]]
     * [[Scenario Studio|Scenario-Studio]]
     * [[JRunner|JRunner]]
     * [[Log and Report|Log-and-Report]]
