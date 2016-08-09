@@ -5,7 +5,7 @@
 * The JSystem Runner
     * [[Interface Overview|Interface-Overview]]
     * [[Framework Functionality|JSystem-Automation-Framework-Functionality]]
-* [[Building Blocks|Multi-User-Support]]
+* [[Building Blocks|Building-Blocks]]
     * JSystem Tests
     * Defining Test Parameters
     * Test Annotations
