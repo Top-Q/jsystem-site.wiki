@@ -5,6 +5,7 @@
 * [[Interface Overview|Interface-Overview]]
     * [[Framework Functionality|Framework-Functionality]]
     * [[Scenario Studio|Scenario-Studio]]
+    * [[Scenario Parameters|Scenario-Parameters]]
 * [[Building Blocks|Building-Blocks]]
     * [[Writing Building Blocks|Writing-Building-Blocks]]
     * [[Defining Test Parameters|Defining-Test-Parameters]]
