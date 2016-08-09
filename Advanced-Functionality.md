@@ -1,5 +1,5 @@
 
-# JSystem Automation Framework Advanced Functionality
+# Advanced Functionality
 
 
 ## JSystem Automation Framework
