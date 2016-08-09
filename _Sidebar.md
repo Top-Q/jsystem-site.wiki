@@ -14,13 +14,12 @@
     * [[Writing System Objects|Writing-System-Objects]]
     * [[The SUT Service|The-SUT-Service]]
     * [[System Object Lifecycle|System-Object-Lifecycle]]
-* [[Services|Additional-Services]]
-    * [[Run and Summary Properties|Run-and-Summary-Properties]]
+* [[Framework Services|Framework-Services]]    
     * [[Reports|Reports]]
     * [[Analyzers|Analyzers]]
     * [[Monitors|Monitors]]
     * [[Fixtures|Fixtures]]
-    * Additional Services
+    * [[Run and Summary Properties|Run-and-Summary-Properties]]
 * [[Advanced Functionality|Advanced-Functionality]]
 * Core System Objects
     * Cli (SSH/Telnet/RS323)
