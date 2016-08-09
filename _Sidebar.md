@@ -19,7 +19,7 @@
     * [[Reports|Reports]]
     * [[Analyzers|Analyzers]]
     * [[Monitors|Monitors]]
-    * Fixtures
+    * [[Fixtures|Fixtures]]
     * Additional Services
 * [[Advanced Functionality|Advanced-Functionality]]
 * Core System Objects
