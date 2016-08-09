@@ -4,7 +4,7 @@
     * [[Automation Testing Guidelines|Automation-Testing-Guidelines]]
 * The JSystem Runner
     * [[Interface Overview|Interface-Overview]]
-    * [[Framework Functionality|JSystem-Automation-Framework-Functionality]]
+    * [[Framework Functionality|Framework-Functionality]]
 * [[Building Blocks|Building-Blocks]]
     * [[Defining Test Parameters|Defining-Test-Parameters]]
     * [[Test and Parameters Annotations|Test-and-Parameters-Annotations]]
