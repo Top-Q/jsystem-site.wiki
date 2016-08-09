@@ -58,25 +58,11 @@ The icons in **Table 50** appear in the Scenario JRunner panel as the test scena
 
 **Table 3: Scenario Tree Test Icons**
 
-### Agent Toolbar
-The JSystems JRunner provides the user with the ability to connect to a remote agent via the “Agent Toolbar”.
 
-[[images/jsystem GUI_9.JPG]]
-
-**Figure 5: Agent Toolbar**
-
-Use the Connect to Agent button in order to connect to the remote agent address as defined in the input field.
-
-#### Recent Connections
-The drop down list on the right hand side of the IP input field provides the user with the agent connection recent history. The list is saved in the jsystem.properties file.
-####Agent Toolbar Icons
-
-[[images/jsystem GUI_10.JPG]]
-
-**Table 4: Agent Toolbar Icons**
 
 ##JSystem Main Window Tabs
 The JSystem Automation Framework Test Editor panel is divided into five separate tab controls; these tabs provide the user the detailed testing configuration setup elements in an easy to understand workflow.
+
 ###Test Tree Tab
 The test tree tab contains the test, fixtures and test scenarios that have already been written, and imported into the JSystem Automation Framework.
 
@@ -95,26 +81,6 @@ The Reporter tab acts as a refined progress display window, it does not display 
 
 **Figure 7: Reporter Tab**
 
-#### Agent Tabs
-Once an agent is added to the “**Agents List**” dialog, a new sub-tab is opened for the agent in the “**Reporter**” tab. By pressing the tab, the user can see the report messages sent from the remote agent execution. The tab also shows the status of the connection to the remote agent.
-
-[[images/jsystem GUI_14.JPG]]
-
-**Figure 8: Agent Tab Control**
-
-#### Test Tree Tab Status Colors and Icons
-
-[[images/jsystem GUI_15.JPG]]
-
-**Table 6: Test Tree Status Color and Icon Definitions**
-
-###Agent list window
-The Agent list window contains the list of remote agents and is used in order to configure additional remote agents and to synchronize the remote agent with local automation project settings
-
-[[images/jsystem GUI_16.JPG]]
-
-**Figure 9: Agent List Window**
-
 ###Test Info Tab
 The Test Info tab displays the individual test item information from each test that is selected from within the Scenario JRunner pane.
 
@@ -124,7 +90,7 @@ The Test Info tab displays the individual test item information from each test t
 
 Note: This tab is tightly coupled with the test java class.
 
-####Test Tab Information
+#### Test Tab Information
 The information displayed in the Test Info tab is divided into Name, Fixture, Fail to Fixture and the last time the test was run as well as Test documentation and User Test Documentation tabs.
 
 **Test Documentation** – Test java doc documentation as appears in the java code written by the java programmer.
@@ -137,7 +103,7 @@ The information displayed in the Test Info tab is divided into Name, Fixture, Fa
 
 **Figure 11: Test Tab Information Table**
 
-###Fixtures Tab
+### Fixtures Tab
 The fixtures tab displays the dynamic hierarchy of the fixture elements, all the control and functionality of the fixtures is controlled and run from within the fixture tab.
 
 [[images/jsystem GUI_19.JPG]]
@@ -146,7 +112,7 @@ The fixtures tab displays the dynamic hierarchy of the fixture elements, all the
 
     Reference: In order to learn how to write a Fixture, refer to Writing a Fixture on page 107.
 
-####Fixture Tab Icon
+#### Fixture Tab Icon
 The Fixture tab contains a hierarchical tree that displays the fixtures according to their hierarchical runtime order. A fixture is equivalent to the system status that includes system configuration and their relevant configuration setup files.
 
 [[images/jsystem GUI_20.JPG]]
@@ -218,7 +184,7 @@ The Edit SUT Fields window opens after pressing the Edit SUT button enabling the
 
 **Figure 26: Edit SUT Fields Window Example**
 
-The screen shot represents an example of a formatted SUT file, as this window is a result of customization by the user requiring user input data.
+The screenshot represents an example of a formatted SUT file, as this window is a result of customization by the user requiring user input data.
 
 ###Editing and Customizing the System Under Test (SUT)
 The JSystem Automation Framework supports the ability to customize the user SUT file according to the user requirements for each project. This is achieved by enabling the service administrator with the ability to easily customize the “**Edit SUT Fields**” tabs window by performing the following simple steps.
