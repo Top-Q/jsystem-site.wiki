@@ -1,7 +1,7 @@
 * [[Introduction|Introduction]]
     * [[General Description|General-Description]]
     * [[Quick Start Guide|Quick-Start-Guide]]
-    * [[Automation Testing Guidelines|JSystem-Automation-Framework-Automation-Testing-Guidelines]]
+    * [[Automation Testing Guidelines|Automation-Testing-Guidelines]]
 * The JSystem Runner
     * [[Interface Overview|Interface-Overview]]
     * [[Framework Functionality|JSystem-Automation-Framework-Functionality]]
