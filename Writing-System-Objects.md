@@ -1,4 +1,4 @@
-# Writing a System Object
+# Writing System Objects
 
 The Following guidelines provide the necessary steps required to write and implement system objects.
 
